@@ -11,12 +11,12 @@
   "author": "Thomas Ekdahl <thomas@ekdahl.no>",
   "license": "SEE LICENSE IN LICENSE",
   "devDependencies": {
-    "@tsconfig/node16": "^16.1.8",
-    "@types/homey": "npm:homey-apps-sdk-v3-types@^0.3.12",
-    "@types/node": "^26.0.1",
-    "eslint": "^7.32.0",
-    "eslint-config-athom": "^3.1.5",
+    "@tsconfig/node16": "^16.1.10",
+    "@types/homey": "npm:homey-apps-sdk-v3-types@^1.8.5",
+    "@types/node": "^26.6.12",
+    "eslint": "^8.57.1",
+    "eslint-config-athom": "^4.0.2",
     "typescript": "^6.0.3",
-    "vitest": "^4.1.9"
+    "vitest": "^5.1.2"
   }
 }
