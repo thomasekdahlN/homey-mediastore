@@ -1,0 +1,99 @@
+{
+  "title": {
+    "en": "Save image",
+    "no": "Lagre bilde",
+    "de": "Bild speichern",
+    "nl": "Afbeelding opslaan"
+  },
+  "titleFormatted": {
+    "en": "Save image [[droptoken]] to folder [[folder]] labelled [[label]]",
+    "no": "Lagre bilde [[droptoken]] i mappe [[folder]] merket [[label]]",
+    "de": "Bild [[droptoken]] in Ordner [[folder]] speichern, beschriftet [[label]]",
+    "nl": "Sla afbeelding [[droptoken]] op in map [[folder]] met label [[label]]"
+  },
+  "hint": {
+    "en": "Stores the given image token into the Media Store, in the given (nestable) folder. Label is optional.",
+    "no": "Lagrer det angitte bilde-tokenet i Mediearkivet, i den angitte (nestbare) mappen. Etikett er valgfri.",
+    "de": "Speichert das angegebene Bild-Token im Media Store, im angegebenen (verschachtelbaren) Ordner. Etikett ist optional.",
+    "nl": "Slaat het opgegeven afbeeldingstoken op in de Media Store, in de opgegeven (nestbare) map. Label is optioneel."
+  },
+  "droptoken": [
+    "image"
+  ],
+  "args": [
+    {
+      "type": "autocomplete",
+      "name": "folder",
+      "title": {
+        "en": "Folder",
+        "no": "Mappe",
+        "de": "Ordner",
+        "nl": "Map"
+      },
+      "placeholder": {
+        "en": "Search folders…",
+        "no": "Søk i mapper…",
+        "de": "Ordner durchsuchen…",
+        "nl": "Mappen zoeken…"
+      }
+    },
+    {
+      "type": "text",
+      "name": "label",
+      "required": false,
+      "title": {
+        "en": "Label",
+        "no": "Etikett",
+        "de": "Etikett",
+        "nl": "Label"
+      },
+      "placeholder": {
+        "en": "optional, e.g. motion",
+        "no": "valgfritt, f.eks. bevegelse",
+        "de": "optional, z. B. Bewegung",
+        "nl": "optioneel, bijv. beweging"
+      }
+    }
+  ],
+  "tokens": [
+    {
+      "name": "path",
+      "type": "string",
+      "title": {
+        "en": "Saved path",
+        "no": "Lagret sti",
+        "de": "Gespeicherter Pfad",
+        "nl": "Opgeslagen pad"
+      },
+      "example": {
+        "en": "/userdata/cameras/front_door/2026-06-28_12-30-00_motion_ab12cd34.jpg"
+      }
+    },
+    {
+      "name": "filename",
+      "type": "string",
+      "title": {
+        "en": "Filename",
+        "no": "Filnavn",
+        "de": "Dateiname",
+        "nl": "Bestandsnaam"
+      },
+      "example": {
+        "en": "2026-06-28_12-30-00_motion_ab12cd34.jpg"
+      }
+    },
+    {
+      "name": "url",
+      "type": "string",
+      "title": {
+        "en": "Public URL",
+        "no": "Offentlig URL",
+        "de": "Öffentliche URL",
+        "nl": "Openbare URL"
+      },
+      "example": {
+        "en": "https://xxxx.connect.athom.com/app/com.ekdahl.mediastore/userdata/cameras/front_door/2026-06-28_12-30-00_motion_ab12cd34.jpg"
+      }
+    }
+  ]
+}

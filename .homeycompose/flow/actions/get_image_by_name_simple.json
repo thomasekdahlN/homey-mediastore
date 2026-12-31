@@ -1,0 +1,51 @@
+{
+  "title": {
+    "en": "Get image by filename",
+    "no": "Hent bilde etter filnavn",
+    "de": "Bild nach Dateiname abrufen",
+    "nl": "Afbeelding ophalen op bestandsnaam"
+  },
+  "titleFormatted": {
+    "en": "Get image [[filename]] from folder [[folder]]",
+    "no": "Hent bilde [[filename]] fra mappe [[folder]]",
+    "de": "Bild [[filename]] aus Ordner [[folder]] abrufen",
+    "nl": "Haal afbeelding [[filename]] op uit map [[folder]]"
+  },
+  "hint": {
+    "en": "Fetches a specific image by filename and updates the shared tags «Last image», «Last image URL» and «Last image filename». Works in Simple Flow and Advanced Flow.",
+    "no": "Henter et bestemt bilde etter filnavn og oppdaterer de delte taggene «Siste bilde», «Siste bilde-URL» og «Siste bildefilnavn». Virker i vanlig flyt og avansert flyt.",
+    "de": "Ruft ein bestimmtes Bild anhand des Dateinamens ab und aktualisiert die gemeinsamen Tags «Neuestes Bild», «Neuestes Bild-URL» und «Neuester Bilddateiname». Funktioniert in Einfacher Flow und Erweitertem Flow.",
+    "nl": "Haalt een specifieke afbeelding op via de bestandsnaam en werkt de gedeelde tags «Laatste afbeelding», «Laatste afbeelding-URL» en «Laatste afbeeldingsbestandsnaam» bij. Werkt in Eenvoudige Flow en Geavanceerde Flow."
+  },
+  "args": [
+    {
+      "type": "autocomplete",
+      "name": "folder",
+      "title": {
+        "en": "Folder",
+        "no": "Mappe",
+        "de": "Ordner",
+        "nl": "Map"
+      },
+      "placeholder": {
+        "en": "Search folders…",
+        "no": "Søk i mapper…",
+        "de": "Ordner durchsuchen…",
+        "nl": "Mappen zoeken…"
+      }
+    },
+    {
+      "type": "text",
+      "name": "filename",
+      "title": {
+        "en": "Filename",
+        "no": "Filnavn",
+        "de": "Dateiname",
+        "nl": "Bestandsnaam"
+      },
+      "placeholder": {
+        "en": "2026-06-28_12-30-00_ab12cd34.jpg"
+      }
+    }
+  ]
+}

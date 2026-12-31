@@ -1,0 +1,102 @@
+{
+  "title": {
+    "en": "Get latest image",
+    "no": "Hent nyeste bilde",
+    "de": "Neuestes Bild abrufen",
+    "nl": "Nieuwste afbeelding ophalen"
+  },
+  "titleFormatted": {
+    "en": "Get latest image from folder [[folder]]",
+    "no": "Hent nyeste bilde fra mappe [[folder]]",
+    "de": "Neuestes Bild aus Ordner [[folder]] abrufen",
+    "nl": "Haal nieuwste afbeelding op uit map [[folder]]"
+  },
+  "hint": {
+    "en": "Returns the most recently stored image from the given subfolder as an image token.",
+    "no": "Returnerer det sist lagrede bildet fra den angitte undermappen som et bilde-token.",
+    "de": "Gibt das zuletzt gespeicherte Bild aus dem angegebenen Unterordner als Bild-Token zurück.",
+    "nl": "Retourneert de meest recent opgeslagen afbeelding uit de opgegeven submap als een afbeeldingstoken."
+  },
+  "args": [
+    {
+      "type": "autocomplete",
+      "name": "folder",
+      "title": {
+        "en": "Folder",
+        "no": "Mappe",
+        "de": "Ordner",
+        "nl": "Map"
+      },
+      "placeholder": {
+        "en": "Search folders…",
+        "no": "Søk i mapper…",
+        "de": "Ordner durchsuchen…",
+        "nl": "Mappen zoeken…"
+      }
+    }
+  ],
+  "tokens": [
+    {
+      "name": "image",
+      "type": "image",
+      "title": {
+        "en": "Image",
+        "no": "Bilde",
+        "de": "Bild",
+        "nl": "Afbeelding"
+      }
+    },
+    {
+      "name": "filename",
+      "type": "string",
+      "title": {
+        "en": "Filename",
+        "no": "Filnavn",
+        "de": "Dateiname",
+        "nl": "Bestandsnaam"
+      },
+      "example": {
+        "en": "2026-06-28_12-30-00_ab12cd34.jpg"
+      }
+    },
+    {
+      "name": "path",
+      "type": "string",
+      "title": {
+        "en": "Path",
+        "no": "Sti",
+        "de": "Pfad",
+        "nl": "Pad"
+      },
+      "example": {
+        "en": "/userdata/cameras/front_door/2026-06-28_12-30-00_ab12cd34.jpg"
+      }
+    },
+    {
+      "name": "url",
+      "type": "string",
+      "title": {
+        "en": "Public URL",
+        "no": "Offentlig URL",
+        "de": "Öffentliche URL",
+        "nl": "Openbare URL"
+      },
+      "example": {
+        "en": "https://xxxx.connect.athom.com/app/com.ekdahl.mediastore/userdata/cameras/front_door/2026-06-28_12-30-00_ab12cd34.jpg"
+      }
+    },
+    {
+      "name": "created",
+      "type": "string",
+      "title": {
+        "en": "Created",
+        "no": "Opprettet",
+        "de": "Erstellt",
+        "nl": "Aangemaakt"
+      },
+      "example": {
+        "en": "2026-06-28T12:30:00.000Z"
+      }
+    }
+  ]
+}

@@ -1,0 +1,71 @@
+{
+  "name": {
+    "en": "Latest image",
+    "no": "Siste bilde",
+    "de": "Neuestes Bild",
+    "nl": "Nieuwste afbeelding"
+  },
+  "height": "75%",
+  "settings": [
+    {
+      "id": "folder",
+      "type": "autocomplete",
+      "title": {
+        "en": "Folder",
+        "no": "Mappe",
+        "de": "Ordner",
+        "nl": "Map"
+      },
+      "hint": {
+        "en": "The Media Store folder to show the newest image from.",
+        "no": "Mediearkiv-mappen det nyeste bildet vises fra.",
+        "de": "Der Media-Store-Ordner, aus dem das neueste Bild angezeigt wird.",
+        "nl": "De Media Store-map waaruit de nieuwste afbeelding wordt getoond."
+      }
+    },
+    {
+      "id": "label",
+      "type": "text",
+      "title": {
+        "en": "Only images with label",
+        "no": "Kun bilder med etikett",
+        "de": "Nur Bilder mit Label",
+        "nl": "Alleen afbeeldingen met label"
+      },
+      "hint": {
+        "en": "Optional, e.g. motion. Leave empty to show any image.",
+        "no": "Valgfritt, f.eks. motion. La stå tom for å vise alle bilder.",
+        "de": "Optional, z. B. motion. Leer lassen, um jedes Bild anzuzeigen.",
+        "nl": "Optioneel, bv. motion. Laat leeg om elke afbeelding te tonen."
+      }
+    },
+    {
+      "id": "showCaption",
+      "type": "checkbox",
+      "value": true,
+      "title": {
+        "en": "Show time and label",
+        "no": "Vis tidspunkt og etikett",
+        "de": "Zeit und Label anzeigen",
+        "nl": "Tijd en label tonen"
+      }
+    },
+    {
+      "id": "fitWhole",
+      "type": "checkbox",
+      "value": false,
+      "title": {
+        "en": "Show the whole image (no cropping)",
+        "no": "Vis hele bildet (ingen beskjæring)",
+        "de": "Ganzes Bild anzeigen (kein Zuschneiden)",
+        "nl": "Toon de hele afbeelding (niet bijsnijden)"
+      }
+    }
+  ],
+  "api": {
+    "getLatest": {
+      "method": "GET",
+      "path": "/latest"
+    }
+  }
+}

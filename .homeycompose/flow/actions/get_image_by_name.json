@@ -1,0 +1,89 @@
+{
+  "title": {
+    "en": "Get image by filename",
+    "no": "Hent bilde etter filnavn",
+    "de": "Bild nach Dateiname abrufen",
+    "nl": "Afbeelding ophalen op bestandsnaam"
+  },
+  "titleFormatted": {
+    "en": "Get image [[filename]] from folder [[folder]]",
+    "no": "Hent bilde [[filename]] fra mappe [[folder]]",
+    "de": "Bild [[filename]] aus Ordner [[folder]] abrufen",
+    "nl": "Haal afbeelding [[filename]] op uit map [[folder]]"
+  },
+  "hint": {
+    "en": "Returns a specific stored image by filename as an image token. Fails if the file does not exist.",
+    "no": "Returnerer et bestemt lagret bilde etter filnavn som et bilde-token. Feiler hvis filen ikke finnes.",
+    "de": "Gibt ein bestimmtes gespeichertes Bild anhand des Dateinamens als Bild-Token zurück. Schlägt fehl, wenn die Datei nicht existiert.",
+    "nl": "Retourneert een specifieke opgeslagen afbeelding via de bestandsnaam als een afbeeldingstoken. Mislukt als het bestand niet bestaat."
+  },
+  "args": [
+    {
+      "type": "autocomplete",
+      "name": "folder",
+      "title": {
+        "en": "Folder",
+        "no": "Mappe",
+        "de": "Ordner",
+        "nl": "Map"
+      },
+      "placeholder": {
+        "en": "Search folders…",
+        "no": "Søk i mapper…",
+        "de": "Ordner durchsuchen…",
+        "nl": "Mappen zoeken…"
+      }
+    },
+    {
+      "type": "text",
+      "name": "filename",
+      "title": {
+        "en": "Filename",
+        "no": "Filnavn",
+        "de": "Dateiname",
+        "nl": "Bestandsnaam"
+      },
+      "placeholder": {
+        "en": "2026-06-28_12-30-00_ab12cd34.jpg"
+      }
+    }
+  ],
+  "tokens": [
+    {
+      "name": "image",
+      "type": "image",
+      "title": {
+        "en": "Image",
+        "no": "Bilde",
+        "de": "Bild",
+        "nl": "Afbeelding"
+      }
+    },
+    {
+      "name": "path",
+      "type": "string",
+      "title": {
+        "en": "Path",
+        "no": "Sti",
+        "de": "Pfad",
+        "nl": "Pad"
+      },
+      "example": {
+        "en": "/userdata/cameras/front_door/2026-06-28_12-30-00_ab12cd34.jpg"
+      }
+    },
+    {
+      "name": "url",
+      "type": "string",
+      "title": {
+        "en": "Public URL",
+        "no": "Offentlig URL",
+        "de": "Öffentliche URL",
+        "nl": "Openbare URL"
+      },
+      "example": {
+        "en": "https://xxxx.connect.athom.com/app/com.ekdahl.mediastore/userdata/cameras/front_door/2026-06-28_12-30-00_ab12cd34.jpg"
+      }
+    }
+  ]
+}

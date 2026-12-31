@@ -1,0 +1,78 @@
+{
+  "id": "com.ekdahl.mediastore",
+  "version": "1.1.0",
+  "compatibility": ">=12.4.0",
+  "sdk": 3,
+  "runtime": "nodejs",
+  "platforms": [
+    "local"
+  ],
+  "name": {
+    "en": "Media Store",
+    "no": "Mediearkiv",
+    "de": "Media Store",
+    "nl": "Media Store"
+  },
+  "description": {
+    "en": "Archive photos and log files from your Flows, with automatic cleanup.",
+    "no": "Arkiver bilder og loggfiler fra flytene dine, med automatisk opprydding.",
+    "de": "Archiviert Fotos und Protokolldateien aus deinen Flows, mit automatischer Bereinigung.",
+    "nl": "Archiveer foto's en logbestanden vanuit je Flows, met automatische opschoning."
+  },
+  "category": [
+    "tools"
+  ],
+  "brandColor": "#3B82F6",
+  "permissions": [],
+  "images": {
+    "small": "/assets/images/small.png",
+    "large": "/assets/images/large.png",
+    "xlarge": "/assets/images/xlarge.png"
+  },
+  "author": {
+    "name": "Thomas Ekdahl",
+    "email": "thomas@ekdahl.no"
+  },
+  "api": {
+    "getOverview": {
+      "method": "get",
+      "path": "/overview"
+    },
+    "createFolder": {
+      "method": "post",
+      "path": "/folders"
+    },
+    "getFiles": {
+      "method": "get",
+      "path": "/folders/:folder"
+    },
+    "renameFolder": {
+      "method": "put",
+      "path": "/folders/:folder/rename"
+    },
+    "deleteFolder": {
+      "method": "delete",
+      "path": "/folders/:folder"
+    },
+    "uploadImage": {
+      "method": "post",
+      "path": "/folders/:folder/upload"
+    },
+    "getFileData": {
+      "method": "get",
+      "path": "/folders/:folder/:filename/data"
+    },
+    "deleteFile": {
+      "method": "delete",
+      "path": "/folders/:folder/:filename"
+    },
+    "getFolderSettings": {
+      "method": "get",
+      "path": "/settings/folders/:folder"
+    },
+    "putFolderSettings": {
+      "method": "put",
+      "path": "/settings/folders/:folder"
+    }
+  }
+}

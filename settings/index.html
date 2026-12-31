@@ -1,0 +1,849 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Media Store</title>
+  <script type="text/javascript" src="/homey.js" data-origin="settings"></script>
+  <style>
+    :root {
+      --bg: #f5f6f8;
+      --card: #ffffff;
+      --border: #e3e6ea;
+      --text: #1f2933;
+      --muted: #6b7280;
+      --brand: #3b82f6;
+      --danger: #ef4444;
+      --radius: 12px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-size: 14px;
+    }
+
+    .wrap {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+
+    h1 {
+      font-size: 20px;
+      margin: 0 0 4px;
+    }
+
+    h2 {
+      font-size: 16px;
+      margin: 0;
+    }
+
+    .muted {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      margin-bottom: 12px;
+    }
+
+    .row {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .row.wrap-row {
+      flex-wrap: wrap;
+    }
+
+    .grow {
+      flex: 1;
+    }
+
+    input[type=text],
+    input[type=number] {
+      width: 100%;
+      padding: 8px 10px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 14px;
+      background: #fff;
+    }
+
+    input[type=date] {
+      padding: 8px 10px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 14px;
+      background: #fff;
+    }
+
+    select {
+      padding: 8px 10px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 14px;
+      background: #fff;
+    }
+
+    label {
+      display: block;
+      font-size: 12px;
+      color: var(--muted);
+      margin: 8px 0 4px;
+    }
+
+    /* Buttons */
+    button {
+      border: none;
+      border-radius: 8px;
+      padding: 8px 14px;
+      font-size: 14px;
+      cursor: pointer;
+      background: var(--brand);
+      color: #fff;
+    }
+
+    button.secondary {
+      background: #eef1f4;
+      color: var(--text);
+    }
+
+    button.danger {
+      background: var(--danger);
+      color: #fff;
+    }
+
+    button.btn-icon {
+      background: transparent;
+      color: var(--muted);
+      padding: 6px 9px;
+      font-size: 20px;
+      border-radius: 8px;
+      line-height: 1;
+    }
+
+    button.btn-icon:hover {
+      background: var(--border);
+      color: var(--text);
+    }
+
+    /* Folder grid (overview) */
+    .folders {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .folder {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+      cursor: pointer;
+      transition: .15s;
+    }
+
+    .folder:hover {
+      border-color: var(--brand);
+      transform: translateY(-1px);
+    }
+
+    .folder .name {
+      font-weight: 600;
+      word-break: break-all;
+    }
+
+    /* View header */
+    .view-hdr {
+      display: flex;
+      align-items: flex-start;
+      gap: 4px;
+      margin-bottom: 10px;
+    }
+
+    .view-hdr .title-block {
+      flex: 1;
+      min-width: 0;
+      padding-top: 4px;
+    }
+
+    /* Breadcrumbs */
+    .crumbs {
+      font-size: 13px;
+      margin: 2px 0 4px;
+      word-break: break-all;
+    }
+
+    .crumbs a {
+      color: var(--brand);
+      cursor: pointer;
+    }
+
+    .crumbs span.sep {
+      color: var(--muted);
+      margin: 0 4px;
+    }
+
+    /* Toolbar */
+    .toolbar {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: flex-end;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .field label {
+      margin: 0 0 4px;
+    }
+
+    /* View toggle (grid / list) */
+    .vtoggle {
+      display: flex;
+      align-self: flex-end;
+    }
+
+    .vtoggle button {
+      background: #eef1f4;
+      color: var(--text);
+      border-radius: 0;
+      padding: 8px 11px;
+      font-size: 17px;
+    }
+
+    .vtoggle button:first-child {
+      border-radius: 8px 0 0 8px;
+    }
+
+    .vtoggle button:last-child {
+      border-radius: 0 8px 8px 0;
+    }
+
+    .vtoggle button.active {
+      background: var(--brand);
+      color: #fff;
+    }
+
+    /* File grid mode */
+    .file-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+      gap: 10px;
+    }
+
+    /* File list mode */
+    .file-list {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .file-list .tile {
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      border-radius: 8px;
+      overflow: visible;
+      min-height: 52px;
+    }
+
+    .file-list .tile .pick {
+      position: static;
+      flex-shrink: 0;
+      margin: 0 8px;
+      width: 16px;
+      height: 16px;
+    }
+
+    .file-list .tile .thumb {
+      width: 52px;
+      height: 52px;
+      flex-shrink: 0;
+      border-radius: 6px 0 0 6px;
+      object-fit: cover;
+    }
+
+    .file-list .tile .ph {
+      width: 52px;
+      height: 52px;
+      flex-shrink: 0;
+      font-size: 22px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .file-list .tile .meta {
+      flex: 1;
+      padding: 4px 10px;
+      font-size: 12px;
+      overflow: hidden;
+    }
+
+    .file-list .tile .meta .fn {
+      font-weight: 500;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* Shared tile (grid mode base) */
+    .tile {
+      position: relative;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+      background: #fff;
+    }
+
+    .tile .thumb {
+      width: 100%;
+      height: 90px;
+      object-fit: cover;
+      display: block;
+      background: #eef1f4;
+      cursor: zoom-in;
+    }
+
+    .tile .ph {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 90px;
+      font-size: 28px;
+      color: var(--muted);
+      cursor: pointer;
+    }
+
+    .tile .meta {
+      padding: 6px 8px;
+      font-size: 11px;
+      color: var(--muted);
+      word-break: break-all;
+    }
+
+    .tile.sel {
+      outline: 2px solid var(--brand);
+    }
+
+    .tile .pick {
+      position: absolute;
+      top: 4px;
+      left: 4px;
+      width: 17px;
+      height: 17px;
+    }
+
+    /* Misc */
+    .bar {
+      height: 8px;
+      background: #eef1f4;
+      border-radius: 6px;
+      overflow: hidden;
+    }
+
+    .bar>span {
+      display: block;
+      height: 100%;
+      background: var(--brand);
+    }
+
+    .empty {
+      text-align: center;
+      color: var(--muted);
+      padding: 24px;
+    }
+
+    .pager {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      justify-content: center;
+      margin-top: 12px;
+    }
+
+    .spacer {
+      height: 8px;
+    }
+
+    .hide {
+      display: none !important;
+    }
+
+    /* ── Confirm dialog ─────────────────────────────── */
+    .confirm-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, .45);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 60;
+      padding: 16px;
+    }
+
+    .confirm-box {
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: 18px;
+      max-width: 320px;
+      width: 100%;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, .3);
+    }
+
+    .confirm-msg {
+      font-size: 14px;
+      color: var(--text);
+      margin-bottom: 16px;
+    }
+
+    .confirm-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+    }
+
+    /* ── Modal ──────────────────────────────────────── */
+    .modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, .90);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 50;
+      touch-action: none;
+    }
+
+    .modal.open {
+      display: flex;
+    }
+
+    .modal-img-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 90vw;
+      height: 80vh;
+      overflow: hidden;
+    }
+
+    .modal-img-wrap img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+      transform-origin: center center;
+      transition: transform .12s;
+      user-select: none;
+      -webkit-user-drag: none;
+      touch-action: none;
+      display: block;
+    }
+
+    .modal pre {
+      background: #fff;
+      color: var(--text);
+      padding: 16px;
+      border-radius: 10px;
+      max-width: 90vw;
+      max-height: 80vh;
+      overflow: auto;
+      white-space: pre-wrap;
+    }
+
+    .modal-top {
+      position: fixed;
+      top: 10px;
+      right: 12px;
+      display: flex;
+      gap: 8px;
+      z-index: 52;
+    }
+
+    .modal-top button {
+      background: rgba(255, 255, 255, .18);
+      color: #fff;
+      border: none;
+      border-radius: 50%;
+      width: 40px;
+      height: 40px;
+      font-size: 18px;
+      padding: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .modal-top button:hover {
+      background: rgba(255, 255, 255, .30);
+    }
+
+    .modal-info {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      padding: 16px 130px 16px 16px;
+      color: #fff;
+      font-size: 13px;
+      opacity: .85;
+      z-index: 51;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      pointer-events: none;
+    }
+
+    .modal-nav {
+      position: fixed;
+      top: 50%;
+      transform: translateY(-50%);
+      background: rgba(255, 255, 255, .14);
+      color: #fff;
+      border: none;
+      border-radius: 50%;
+      width: 48px;
+      height: 48px;
+      font-size: 26px;
+      padding: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      z-index: 52;
+      line-height: 1;
+    }
+
+    .modal-nav:hover {
+      background: rgba(255, 255, 255, .28);
+    }
+
+    .modal-prev {
+      left: 12px;
+    }
+
+    .modal-next {
+      right: 12px;
+    }
+
+    .modal-zoom-bar {
+      position: fixed;
+      bottom: 22px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 6px;
+      align-items: center;
+      z-index: 52;
+      background: rgba(0, 0, 0, .45);
+      border-radius: 24px;
+      padding: 7px 12px;
+    }
+
+    .modal-zoom-bar button {
+      background: rgba(255, 255, 255, .15);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, .25);
+      border-radius: 50%;
+      width: 38px;
+      height: 38px;
+      font-size: 22px;
+      padding: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .modal-zoom-bar button:hover {
+      background: rgba(255, 255, 255, .28);
+    }
+
+    .modal-zoom-bar .zoom-lbl {
+      color: #fff;
+      font-size: 13px;
+      min-width: 42px;
+      text-align: center;
+    }
+
+    /* ── Landscape: use full screen for image modal ──── */
+    @media (orientation: landscape) {
+      .modal-img-wrap {
+        width: 98vw;
+        height: 94vh;
+      }
+    }
+
+    /* ── Phone in landscape: short viewport, so shrink the chrome and let
+       the picture take up nearly the whole screen ──── */
+    @media (orientation: landscape) and (max-height: 500px) {
+      .modal-img-wrap {
+        width: 100vw;
+        height: 100vh;
+      }
+
+      .modal-info {
+        padding: 8px 110px 8px 10px;
+        font-size: 11px;
+      }
+
+      .modal-top {
+        top: 6px;
+        right: 8px;
+        gap: 6px;
+      }
+
+      .modal-top button {
+        width: 32px;
+        height: 32px;
+        font-size: 15px;
+      }
+
+      .modal-nav {
+        width: 38px;
+        height: 38px;
+        font-size: 20px;
+      }
+
+      .modal-prev {
+        left: 6px;
+      }
+
+      .modal-next {
+        right: 6px;
+      }
+
+      .modal-zoom-bar {
+        bottom: 8px;
+        padding: 4px 8px;
+      }
+
+      .modal-zoom-bar button {
+        width: 30px;
+        height: 30px;
+        font-size: 17px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="wrap">
+
+    <!-- ══ OVERVIEW ══════════════════════════════════════════ -->
+    <div id="view-overview">
+      <div class="view-hdr">
+        <div class="title-block" style="padding-top:2px;">
+          <h1 id="t-title" style="margin:0 0 2px;">Media Store</h1>
+          <p class="muted" id="t-intro" style="margin:0;">Browse and manage media stored from your Flows.</p>
+        </div>
+        <button class="btn-icon" id="app-settings-btn" title="App settings">&#9881;</button>
+      </div>
+
+      <div id="folders" class="folders"></div>
+      <div id="no-folders" class="empty hide"></div>
+    </div>
+
+    <!-- ══ APP SETTINGS VIEW ═════════════════════════════════ -->
+    <div id="view-app-settings" class="hide">
+
+      <div class="view-hdr">
+        <button class="btn-icon" id="back-app-settings">&#8592;</button>
+        <div class="title-block">
+          <h2 id="t-app-settings-title">App settings</h2>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="muted" id="storage-label">Storage used</div>
+        <div class="bar"><span id="storage-bar" style="width:0%"></span></div>
+        <div class="muted" id="storage-text"></div>
+      </div>
+
+      <div class="card">
+        <label id="t-createfolder">Create folder</label>
+        <div class="row">
+          <div class="grow"><input type="text" id="new-folder" placeholder="e.g. cameras/front_door" /></div>
+          <button id="create-folder">Create</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <label id="t-about-title">About this app</label>
+        <p class="muted" id="t-purpose" style="margin:6px 0 0;">The main purpose of Media Store is to use Homey's small internal storage as efficiently as possible, without complex setups with external storage such as SMB, FTP, SFTP, Google Drive or OneDrive. We want to keep it simple and always working, and automatic cleanup routines keep the storage from filling up. If you want to store files somewhere other than on your Homey, look for another app.</p>
+      </div>
+
+    </div>
+
+    <!-- ══ FOLDER VIEW ════════════════════════════════════════ -->
+    <div id="view-folder" class="hide">
+
+      <div class="view-hdr">
+        <button class="btn-icon" id="back">&#8592;</button>
+        <div class="title-block">
+          <div class="crumbs" id="crumbs"></div>
+          <h2 id="folder-title"></h2>
+          <div class="muted" id="folder-sub"></div>
+        </div>
+        <button class="btn-icon" id="folder-settings-btn" title="Folder settings">&#9881;</button>
+      </div>
+
+      <div id="subfolders" class="folders"></div>
+
+      <div class="card" style="padding:12px 16px;">
+        <div class="toolbar">
+          <button id="upload-btn">&#8679; <span id="t-upload">Upload</span></button>
+          <input type="file" id="upload-input" accept="image/*" multiple class="hide" />
+          <div class="grow"></div>
+          <div class="vtoggle">
+            <button id="btn-grid" class="active" title="Grid view">&#8862;</button>
+            <button id="btn-list" title="List view">&#9776;</button>
+          </div>
+        </div>
+        <div class="spacer"></div>
+        <div class="row">
+          <label class="row" style="margin:0;gap:6px;cursor:pointer;">
+            <input type="checkbox" id="select-all" />
+            <span id="t-selectall">Select all</span>
+          </label>
+          <div class="grow"></div>
+          <button class="danger" id="delete-selected" title="Delete selected">&#128465;</button>
+        </div>
+      </div>
+
+      <div id="files" class="file-grid"></div>
+      <div id="no-files" class="empty hide"></div>
+      <div class="pager hide" id="pager">
+        <button class="secondary" id="prev">&#8592;</button>
+        <span class="muted" id="page-info"></span>
+        <button class="secondary" id="next">&#8594;</button>
+      </div>
+    </div>
+
+    <!-- ══ FOLDER SETTINGS VIEW ══════════════════════════════ -->
+    <div id="view-folder-settings" class="hide">
+
+      <div class="view-hdr">
+        <button class="btn-icon" id="back-settings">&#8592;</button>
+        <div class="title-block">
+          <h2 id="t-folder-settings-title">Folder settings</h2>
+          <div class="muted" id="folder-settings-subtitle"></div>
+        </div>
+      </div>
+
+      <!-- View & filter -->
+      <div class="card">
+        <h2 id="t-view-filter">View &amp; filter</h2>
+        <div class="spacer"></div>
+        <div class="row wrap-row">
+          <div class="grow field">
+            <label id="t-sort">Sort</label>
+            <select id="sort"></select>
+          </div>
+          <div class="grow field">
+            <label id="t-from">From</label>
+            <input type="date" id="from" />
+          </div>
+          <div class="grow field">
+            <label id="t-to">To</label>
+            <input type="date" id="to" />
+          </div>
+          <div class="grow field">
+            <label id="t-perpage">Per page</label>
+            <select id="per-page">
+              <option value="50">50</option>
+              <option value="100">100</option>
+              <option value="150">150</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- Retention -->
+      <div class="card">
+        <h2 id="t-retention">Retention</h2>
+        <div class="spacer"></div>
+        <div class="row wrap-row">
+          <div class="grow field">
+            <label id="t-maxage">Delete files older than (days, 0 = off)</label>
+            <input type="number" id="max-age" min="0" />
+          </div>
+          <div class="grow field">
+            <label id="t-maxcount">Keep newest N files (0 = off)</label>
+            <input type="number" id="max-count" min="0" />
+          </div>
+          <div class="grow field">
+            <label id="t-maxsize">Max total size MB (0 = off)</label>
+            <input type="number" id="max-size" min="0" />
+          </div>
+          <div class="grow field">
+            <label id="t-lowstorage">Delete oldest when storage used reaches (%)</label>
+            <input type="number" id="low-storage" min="0" max="100" />
+          </div>
+        </div>
+        <div class="spacer"></div>
+        <button id="save-retention">Save</button>
+      </div>
+
+      <!-- Folder actions -->
+      <div class="card">
+        <h2 id="t-folder-actions">Folder</h2>
+        <div class="spacer"></div>
+        <div class="row wrap-row" style="gap:10px;">
+          <button class="secondary" id="add-subfolder" style="flex:1;">&#43; <span id="t-add-subfolder">New
+              subfolder</span></button>
+          <button class="secondary" id="rename-folder" style="flex:1;">&#9998; <span id="t-rename">Rename</span></button>
+          <button class="danger" id="delete-folder">&#128465; <span id="t-delete-folder">Delete folder</span></button>
+        </div>
+      </div>
+
+    </div>
+
+  </div><!-- /.wrap -->
+
+  <!-- ══ MODAL (gallery viewer) ═══════════════════════════════════ -->
+  <div class="modal" id="modal">
+    <div class="modal-info" id="modal-info"></div>
+    <div class="modal-top">
+      <button id="modal-copy" title="Copy URL">&#128203;</button>
+      <button id="modal-download" title="Download">&#8681;</button>
+      <button id="modal-close" title="Close">&#215;</button>
+    </div>
+    <button class="modal-nav modal-prev hide" id="modal-prev" title="Prev">&#8249;</button>
+    <button class="modal-nav modal-next hide" id="modal-next" title="Next">&#8250;</button>
+    <div class="modal-img-wrap hide" id="modal-img-wrap">
+      <img id="modal-img" alt="" />
+    </div>
+    <pre id="modal-text" class="hide"></pre>
+    <div class="modal-zoom-bar hide" id="modal-zoom-bar">
+      <button id="zoom-out">&#8722;</button>
+      <span class="zoom-lbl" id="zoom-label">100%</span>
+      <button id="zoom-in">&#43;</button>
+    </div>
+  </div>
+
+  <script type="text/javascript" src="app.js"></script>
+</body>
+
+</html>

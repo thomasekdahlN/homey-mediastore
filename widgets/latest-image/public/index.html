@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    html,
+    body {
+      margin: 0;
+      height: 100%;
+      overflow: hidden;
+    }
+
+    .frame {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      background: rgba(127, 127, 127, 0.12);
+      overflow: hidden;
+    }
+
+    .frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .frame.fit img {
+      object-fit: contain;
+    }
+
+    .caption {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 24px 12px 10px;
+      color: #fff;
+      font-size: 13px;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.6);
+      background: linear-gradient(to top, rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0));
+      pointer-events: none;
+    }
+
+    .caption .label {
+      padding: 1px 8px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.25);
+      font-weight: 600;
+    }
+
+    .state {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      text-align: center;
+      opacity: 0.7;
+    }
+
+    [hidden] {
+      display: none !important;
+    }
+  </style>
+</head>
+
+<body class="homey-widget">
+  <div class="frame" id="frame">
+    <img id="img" alt="" hidden />
+    <div class="caption" id="caption" hidden><span class="label" id="label" hidden></span><span id="time"></span></div>
+    <div class="state homey-text-regular" id="state"></div>
+  </div>
+
+  <script type="text/javascript">
+    var REFRESH_FALLBACK_MS = 5 * 60 * 1000;
+
+    function onHomeyReady(Homey) {
+      var els = {
+        frame: document.getElementById('frame'),
+        img: document.getElementById('img'),
+        caption: document.getElementById('caption'),
+        label: document.getElementById('label'),
+        time: document.getElementById('time'),
+        state: document.getElementById('state'),
+      };
+      var current = null; // { filename, created }
+      var loading = false;
+      var reloadQueued = false;
+
+      function settings() {
+        var s = Homey.getSettings() || {};
+        var f = s.folder;
+        return {
+          folder: typeof f === 'string' ? f : (f && f.id) || '',
+          label: typeof s.label === 'string' ? s.label.trim() : '',
+          showCaption: s.showCaption !== false,
+          fitWhole: s.fitWhole === true,
+        };
+      }
+
+      function relativeTime(iso) {
+        var diff = (new Date(iso).getTime() - Date.now()) / 1000;
+        var abs = Math.abs(diff);
+        var rtf = new Intl.RelativeTimeFormat(navigator.language, { numeric: 'auto' });
+        if (abs < 60) return rtf.format(Math.round(diff), 'second');
+        if (abs < 3600) return rtf.format(Math.round(diff / 60), 'minute');
+        if (abs < 86400) return rtf.format(Math.round(diff / 3600), 'hour');
+        return rtf.format(Math.round(diff / 86400), 'day');
+      }
+
+      function renderTime() {
+        if (!current) return;
+        var d = new Date(current.created);
+        els.time.textContent = relativeTime(current.created);
+        els.time.title = d.toLocaleString();
+      }
+
+      function showState(text) {
+        els.state.textContent = text;
+        els.state.hidden = !text;
+      }
+
+      function apply(result, cfg) {
+        els.frame.classList.toggle('fit', cfg.fitWhole);
+        if (!result.image || !result.dataUrl) {
+          current = null;
+          els.img.hidden = true;
+          els.caption.hidden = true;
+          showState(Homey.__('widgets.noImages'));
+          return;
+        }
+        showState('');
+        if (!current || current.filename !== result.image.filename) {
+          els.img.src = result.dataUrl;
+        }
+        current = { filename: result.image.filename, created: result.image.created };
+        els.img.hidden = false;
+        els.label.textContent = result.image.label;
+        els.label.hidden = !result.image.label;
+        els.caption.hidden = !cfg.showCaption;
+        renderTime();
+      }
+
+      function load() {
+        var cfg = settings();
+        if (!cfg.folder) {
+          showState(Homey.__('widgets.noFolder'));
+          return Promise.resolve();
+        }
+        if (loading) { reloadQueued = true; return Promise.resolve(); }
+        loading = true;
+        var path = '/latest?folder=' + encodeURIComponent(cfg.folder)
+          + (cfg.label ? '&label=' + encodeURIComponent(cfg.label) : '');
+        return Homey.api('GET', path)
+          .then(function (result) { apply(result, cfg); })
+          .catch(function () { showState(Homey.__('widgets.loadFailed')); })
+          .then(function () {
+            loading = false;
+            if (reloadQueued) { reloadQueued = false; load(); }
+          });
+      }
+
+      // Realtime push from the app; the interval below is only a safety net if events are not delivered.
+      if (typeof Homey.on === 'function') {
+        Homey.on('media-changed', function (event) {
+          var folder = settings().folder;
+          var changed = event && event.folder;
+          if (!folder || !changed || changed === folder || folder.indexOf(changed + '/') === 0) load();
+        });
+      }
+      setInterval(load, REFRESH_FALLBACK_MS);
+      setInterval(renderTime, 30 * 1000);
+
+      load().then(function () { Homey.ready(); });
+    }
+  </script>
+</body>
+
+</html>

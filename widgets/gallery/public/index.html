@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    html,
+    body {
+      margin: 0;
+      overflow: hidden;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 4px;
+    }
+
+    .thumb {
+      position: relative;
+      aspect-ratio: 1 / 1;
+      border: 0;
+      padding: 0;
+      border-radius: 8px;
+      overflow: hidden;
+      background: rgba(127, 127, 127, 0.15);
+      cursor: pointer;
+    }
+
+    .thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .thumb .tag {
+      position: absolute;
+      left: 4px;
+      bottom: 4px;
+      max-width: calc(100% - 8px);
+      padding: 1px 6px;
+      border-radius: 8px;
+      font-size: 11px;
+      color: #fff;
+      background: rgba(0, 0, 0, 0.55);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .state {
+      padding: 24px 16px;
+      text-align: center;
+      opacity: 0.7;
+    }
+
+    /* Full-size viewer, shown inside the widget frame. */
+    .viewer {
+      position: fixed;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      background: #000;
+      color: #fff;
+      z-index: 10;
+    }
+
+    .viewer .stage {
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .viewer .stage img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+    }
+
+    .viewer .bar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 10px;
+      font-size: 13px;
+    }
+
+    .viewer .bar .info {
+      flex: 1;
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .viewer button {
+      min-width: 36px;
+      height: 32px;
+      border: 0;
+      border-radius: 16px;
+      font-size: 16px;
+      color: #fff;
+      background: rgba(255, 255, 255, 0.2);
+      cursor: pointer;
+    }
+
+    .viewer button:disabled {
+      opacity: 0.3;
+      cursor: default;
+    }
+
+    [hidden] {
+      display: none !important;
+    }
+  </style>
+</head>
+
+<body class="homey-widget">
+  <div class="grid" id="grid"></div>
+  <div class="state homey-text-regular" id="state" hidden></div>
+
+  <div class="viewer" id="viewer" hidden>
+    <div class="stage"><img id="viewerImg" alt="" /></div>
+    <div class="bar">
+      <button id="prev" type="button" aria-label="Previous">&#8249;</button>
+      <button id="next" type="button" aria-label="Next">&#8250;</button>
+      <span class="info" id="info"></span>
+      <button id="close" type="button" aria-label="Close">&#10005;</button>
+    </div>
+  </div>
+
+  <script type="text/javascript">
+    var REFRESH_FALLBACK_MS = 5 * 60 * 1000;
+    var THUMB_MAX_PX = 360;
+    var MAX_COUNT = 12;
+    var COLUMNS = 3;
+    var GAP = 4;
+    var CONCURRENCY = 2;
+
+    function onHomeyReady(Homey) {
+      var els = {
+        grid: document.getElementById('grid'),
+        state: document.getElementById('state'),
+        viewer: document.getElementById('viewer'),
+        viewerImg: document.getElementById('viewerImg'),
+        info: document.getElementById('info'),
+        prev: document.getElementById('prev'),
+        next: document.getElementById('next'),
+        close: document.getElementById('close'),
+      };
+      var images = [];          // current metadata list, newest first
+      var thumbs = {};          // filename -> downscaled data URL
+      var queue = [];
+      var active = 0;
+      var loading = false;
+      var reloadQueued = false;
+      var viewerIndex = -1;
+      var gridHeight = 0;
+      var readyCalled = false;
+
+      function settings() {
+        var s = Homey.getSettings() || {};
+        var f = s.folder;
+        var count = Math.floor(Number(s.count));
+        return {
+          folder: typeof f === 'string' ? f : (f && f.id) || '',
+          label: typeof s.label === 'string' ? s.label.trim() : '',
+          count: Math.min(MAX_COUNT, Math.max(1, isNaN(count) ? 6 : count)),
+        };
+      }
+
+      function showState(text) {
+        els.state.textContent = text;
+        els.state.hidden = !text;
+        els.grid.hidden = !!text;
+      }
+
+      // ---- sizing -------------------------------------------------------
+      function computeGridHeight() {
+        var width = document.documentElement.clientWidth || 300;
+        var side = (width - GAP * (COLUMNS - 1)) / COLUMNS;
+        var rows = Math.max(1, Math.ceil(images.length / COLUMNS));
+        return Math.ceil(rows * side + (rows - 1) * GAP);
+      }
+
+      function applyHeight(px) {
+        if (!readyCalled) {
+          readyCalled = true;
+          Homey.ready({ height: px });
+        } else {
+          Homey.setHeight(px);
+        }
+      }
+
+      function fitToContent() {
+        gridHeight = els.state.hidden ? computeGridHeight() : 120;
+        if (viewerIndex < 0) applyHeight(gridHeight);
+      }
+
+      // ---- thumbnails ---------------------------------------------------
+      function downscale(dataUrl) {
+        return new Promise(function (resolve) {
+          var img = new Image();
+          img.onload = function () {
+            try {
+              var scale = Math.min(1, THUMB_MAX_PX / Math.max(img.width, img.height));
+              var canvas = document.createElement('canvas');
+              canvas.width = Math.max(1, Math.round(img.width * scale));
+              canvas.height = Math.max(1, Math.round(img.height * scale));
+              canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
+              resolve(canvas.toDataURL('image/jpeg', 0.75));
+            } catch (e) {
+              resolve(dataUrl);
+            }
+          };
+          img.onerror = function () { resolve(null); };
+          img.src = dataUrl;
+        });
+      }
+
+      function fetchImage(folder, filename) {
+        return Homey.api('GET', '/image?folder=' + encodeURIComponent(folder)
+          + '&filename=' + encodeURIComponent(filename)).then(function (r) { return r && r.dataUrl; });
+      }
+
+      function pump(folder) {
+        while (active < CONCURRENCY && queue.length) {
+          var filename = queue.shift();
+          if (thumbs[filename]) continue;
+          active += 1;
+          (function (name) {
+            fetchImage(folder, name)
+              .then(function (url) { return url ? downscale(url) : null; })
+              .then(function (thumb) {
+                if (thumb) {
+                  thumbs[name] = thumb;
+                  var el = els.grid.querySelector('[data-file="' + name + '"] img');
+                  if (el) { el.src = thumb; el.hidden = false; }
+                }
+              })
+              .catch(function () { /* leave placeholder */ })
+              .then(function () { active -= 1; pump(folder); });
+          })(filename);
+        }
+      }
+
+      // ---- grid ---------------------------------------------------------
+      function shortTime(iso) {
+        var d = new Date(iso);
+        var sameDay = d.toDateString() === new Date().toDateString();
+        return sameDay
+          ? d.toLocaleTimeString(navigator.language, { hour: '2-digit', minute: '2-digit' })
+          : d.toLocaleDateString(navigator.language, { day: 'numeric', month: 'short' });
+      }
+
+      function renderGrid(folder) {
+        els.grid.textContent = '';
+        images.forEach(function (meta, index) {
+          var btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'thumb';
+          btn.setAttribute('data-file', meta.filename);
+          var img = document.createElement('img');
+          img.alt = '';
+          if (thumbs[meta.filename]) img.src = thumbs[meta.filename]; else img.hidden = true;
+          btn.appendChild(img);
+          var tag = document.createElement('span');
+          tag.className = 'tag';
+          tag.textContent = (meta.label ? meta.label + ' · ' : '') + shortTime(meta.created);
+          btn.appendChild(tag);
+          btn.addEventListener('click', function () { openViewer(index); });
+          els.grid.appendChild(btn);
+        });
+        queue = images.map(function (m) { return m.filename; }).filter(function (n) { return !thumbs[n]; });
+        pump(folder);
+      }
+
+      function load() {
+        var cfg = settings();
+        if (!cfg.folder) {
+          images = [];
+          showState(Homey.__('widgets.noFolder'));
+          fitToContent();
+          return Promise.resolve();
+        }
+        if (loading) { reloadQueued = true; return Promise.resolve(); }
+        loading = true;
+        var path = '/images?folder=' + encodeURIComponent(cfg.folder) + '&limit=' + cfg.count
+          + (cfg.label ? '&label=' + encodeURIComponent(cfg.label) : '');
+        return Homey.api('GET', path)
+          .then(function (result) {
+            images = (result && result.images) || [];
+            var keep = {};
+            images.forEach(function (m) { keep[m.filename] = true; });
+            Object.keys(thumbs).forEach(function (n) { if (!keep[n]) delete thumbs[n]; });
+            if (images.length === 0) {
+              showState(Homey.__('widgets.noImages'));
+            } else {
+              showState('');
+              renderGrid(cfg.folder);
+            }
+            if (viewerIndex >= 0) closeViewer();
+            fitToContent();
+          })
+          .catch(function () { showState(Homey.__('widgets.loadFailed')); fitToContent(); })
+          .then(function () {
+            loading = false;
+            if (reloadQueued) { reloadQueued = false; load(); }
+          });
+      }
+
+      // ---- viewer -------------------------------------------------------
+      function showViewerImage(index) {
+        var meta = images[index];
+        if (!meta) return;
+        viewerIndex = index;
+        els.prev.disabled = index <= 0;
+        els.next.disabled = index >= images.length - 1;
+        els.info.textContent = (meta.label ? meta.label + ' · ' : '') + new Date(meta.created).toLocaleString();
+        // Show the cached thumbnail immediately, then swap in the full-size image.
+        els.viewerImg.src = thumbs[meta.filename] || '';
+        fetchImage(settings().folder, meta.filename).then(function (url) {
+          if (url && viewerIndex === index) els.viewerImg.src = url;
+        }).catch(function () { /* keep thumbnail */ });
+      }
+
+      function openViewer(index) {
+        var width = document.documentElement.clientWidth || 300;
+        applyHeight(Math.max(gridHeight, Math.round(width * 0.8) + 52));
+        els.viewer.hidden = false;
+        showViewerImage(index);
+      }
+
+      function closeViewer() {
+        viewerIndex = -1;
+        els.viewer.hidden = true;
+        els.viewerImg.removeAttribute('src');
+        applyHeight(gridHeight);
+      }
+
+      els.prev.addEventListener('click', function () { showViewerImage(viewerIndex - 1); });
+      els.next.addEventListener('click', function () { showViewerImage(viewerIndex + 1); });
+      els.close.addEventListener('click', closeViewer);
+
+      // Realtime push from the app; the interval below is only a safety net if events are not delivered.
+      if (typeof Homey.on === 'function') {
+        Homey.on('media-changed', function (event) {
+          var folder = settings().folder;
+          var changed = event && event.folder;
+          if (!folder || !changed || changed === folder || folder.indexOf(changed + '/') === 0) load();
+        });
+      }
+      setInterval(load, REFRESH_FALLBACK_MS);
+      window.addEventListener('resize', function () { fitToContent(); });
+
+      load().then(function () {
+        if (!readyCalled) applyHeight(gridHeight || 120);
+      });
+    }
+  </script>
+</body>
+
+</html>

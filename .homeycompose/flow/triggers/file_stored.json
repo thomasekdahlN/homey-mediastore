@@ -1,0 +1,65 @@
+{
+  "title": {
+    "en": "A file was stored",
+    "no": "En fil ble lagret",
+    "de": "Eine Datei wurde gespeichert",
+    "nl": "Er is een bestand opgeslagen"
+  },
+  "hint": {
+    "en": "Fires whenever an image or text file is stored (from a Flow or uploaded in the app).",
+    "no": "Utløses når en bilde- eller tekstfil lagres (fra en flyt eller lastet opp i appen).",
+    "de": "Wird ausgelöst, wenn eine Bild- oder Textdatei gespeichert wird (aus einem Flow oder in der App hochgeladen).",
+    "nl": "Wordt geactiveerd wanneer een afbeeldings- of tekstbestand wordt opgeslagen (vanuit een Flow of geüpload in de app)."
+  },
+  "tokens": [
+    {
+      "name": "folder",
+      "type": "string",
+      "title": {
+        "en": "Folder",
+        "no": "Mappe",
+        "de": "Ordner",
+        "nl": "Map"
+      },
+      "example": {
+        "en": "cameras/front_door"
+      }
+    },
+    {
+      "name": "filename",
+      "type": "string",
+      "title": {
+        "en": "Filename",
+        "no": "Filnavn",
+        "de": "Dateiname",
+        "nl": "Bestandsnaam"
+      },
+      "example": {
+        "en": "2026-06-28_12-30-00_motion_ab12cd34.jpg"
+      }
+    },
+    {
+      "name": "url",
+      "type": "string",
+      "title": {
+        "en": "Public URL",
+        "no": "Offentlig URL",
+        "de": "Öffentliche URL",
+        "nl": "Openbare URL"
+      },
+      "example": {
+        "en": "https://xxxx.connect.athom.com/app/com.ekdahl.mediastore/userdata/cameras/front_door/2026-06-28_12-30-00_motion_ab12cd34.jpg"
+      }
+    },
+    {
+      "name": "isImage",
+      "type": "boolean",
+      "title": {
+        "en": "Is image",
+        "no": "Er bilde",
+        "de": "Ist Bild",
+        "nl": "Is afbeelding"
+      }
+    }
+  ]
+}

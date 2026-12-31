@@ -1,0 +1,53 @@
+{
+  "title": {
+    "en": "Files were auto-deleted",
+    "no": "Filer ble slettet automatisk",
+    "de": "Dateien wurden automatisch gelöscht",
+    "nl": "Bestanden zijn automatisch verwijderd"
+  },
+  "hint": {
+    "en": "Fires when a retention run deletes one or more files from a folder.",
+    "no": "Utløses når en oppryddingskjøring sletter én eller flere filer fra en mappe.",
+    "de": "Wird ausgelöst, wenn ein Aufbewahrungslauf eine oder mehrere Dateien aus einem Ordner löscht.",
+    "nl": "Wordt geactiveerd wanneer een opschoningsronde één of meer bestanden uit een map verwijdert."
+  },
+  "tokens": [
+    {
+      "name": "folder",
+      "type": "string",
+      "title": {
+        "en": "Folder",
+        "no": "Mappe",
+        "de": "Ordner",
+        "nl": "Map"
+      },
+      "example": {
+        "en": "cameras/front_door"
+      }
+    },
+    {
+      "name": "count",
+      "type": "number",
+      "title": {
+        "en": "Files deleted",
+        "no": "Filer slettet",
+        "de": "Gelöschte Dateien",
+        "nl": "Verwijderde bestanden"
+      },
+      "example": 5
+    },
+    {
+      "name": "reason",
+      "type": "string",
+      "title": {
+        "en": "Reason",
+        "no": "Årsak",
+        "de": "Grund",
+        "nl": "Reden"
+      },
+      "example": {
+        "en": "age, count"
+      }
+    }
+  ]
+}

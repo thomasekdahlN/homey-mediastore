@@ -1,0 +1,56 @@
+{
+  "title": {
+    "en": "Get Nth latest image",
+    "no": "Hent N-te nyeste bilde",
+    "de": "N-tes neuestes Bild abrufen",
+    "nl": "N-de nieuwste afbeelding ophalen"
+  },
+  "titleFormatted": {
+    "en": "Get image number [[index]] (newest first) from folder [[folder]]",
+    "no": "Hent bilde nummer [[index]] (nyeste først) fra mappe [[folder]]",
+    "de": "Bild Nummer [[index]] (neuestes zuerst) aus Ordner [[folder]] abrufen",
+    "nl": "Haal afbeelding nummer [[index]] (nieuwste eerst) op uit map [[folder]]"
+  },
+  "hint": {
+    "en": "Fetches the Nth most recent image (1 = latest) and updates the shared tags «Last image», «Last image URL» and «Last image filename». Works in Simple Flow and Advanced Flow.",
+    "no": "Henter det N-te nyeste bildet (1 = nyeste) og oppdaterer de delte taggene «Siste bilde», «Siste bilde-URL» og «Siste bildefilnavn». Virker i vanlig flyt og avansert flyt.",
+    "de": "Ruft das N-te neueste Bild ab (1 = neuestes) und aktualisiert die gemeinsamen Tags «Neuestes Bild», «Neuestes Bild-URL» und «Neuester Bilddateiname». Funktioniert in Einfacher Flow und Erweitertem Flow.",
+    "nl": "Haalt de N-de meest recente afbeelding op (1 = nieuwste) en werkt de gedeelde tags «Laatste afbeelding», «Laatste afbeelding-URL» en «Laatste afbeeldingsbestandsnaam» bij. Werkt in Eenvoudige Flow en Geavanceerde Flow."
+  },
+  "args": [
+    {
+      "type": "autocomplete",
+      "name": "folder",
+      "title": {
+        "en": "Folder",
+        "no": "Mappe",
+        "de": "Ordner",
+        "nl": "Map"
+      },
+      "placeholder": {
+        "en": "Search folders…",
+        "no": "Søk i mapper…",
+        "de": "Ordner durchsuchen…",
+        "nl": "Mappen zoeken…"
+      }
+    },
+    {
+      "type": "number",
+      "name": "index",
+      "title": {
+        "en": "Index",
+        "no": "Indeks",
+        "de": "Index",
+        "nl": "Index"
+      },
+      "min": 1,
+      "step": 1,
+      "placeholder": {
+        "en": "1 = latest",
+        "no": "1 = nyeste",
+        "de": "1 = neuestes",
+        "nl": "1 = nieuwste"
+      }
+    }
+  ]
+}

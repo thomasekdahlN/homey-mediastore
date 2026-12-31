@@ -1,0 +1,120 @@
+{
+  "title": {
+    "en": "Get Nth latest image",
+    "no": "Hent N-te nyeste bilde",
+    "de": "N-tes neuestes Bild abrufen",
+    "nl": "N-de nieuwste afbeelding ophalen"
+  },
+  "titleFormatted": {
+    "en": "Get image number [[index]] (newest first) from folder [[folder]]",
+    "no": "Hent bilde nummer [[index]] (nyeste først) fra mappe [[folder]]",
+    "de": "Bild Nummer [[index]] (neuestes zuerst) aus Ordner [[folder]] abrufen",
+    "nl": "Haal afbeelding nummer [[index]] (nieuwste eerst) op uit map [[folder]]"
+  },
+  "hint": {
+    "en": "Returns the Nth most recent image as an image token. 1 = latest, 2 = second latest, etc.",
+    "no": "Returnerer det N-te nyeste bildet som et bilde-token. 1 = nyeste, 2 = nest nyeste, osv.",
+    "de": "Gibt das N-te neueste Bild als Bild-Token zurück. 1 = neuestes, 2 = zweitneuestes usw.",
+    "nl": "Retourneert de N-de meest recente afbeelding als een afbeeldingstoken. 1 = nieuwste, 2 = op één na nieuwste, enz."
+  },
+  "args": [
+    {
+      "type": "autocomplete",
+      "name": "folder",
+      "title": {
+        "en": "Folder",
+        "no": "Mappe",
+        "de": "Ordner",
+        "nl": "Map"
+      },
+      "placeholder": {
+        "en": "Search folders…",
+        "no": "Søk i mapper…",
+        "de": "Ordner durchsuchen…",
+        "nl": "Mappen zoeken…"
+      }
+    },
+    {
+      "type": "number",
+      "name": "index",
+      "title": {
+        "en": "Index",
+        "no": "Indeks",
+        "de": "Index",
+        "nl": "Index"
+      },
+      "min": 1,
+      "step": 1,
+      "placeholder": {
+        "en": "1 = latest",
+        "no": "1 = nyeste",
+        "de": "1 = neuestes",
+        "nl": "1 = nieuwste"
+      }
+    }
+  ],
+  "tokens": [
+    {
+      "name": "image",
+      "type": "image",
+      "title": {
+        "en": "Image",
+        "no": "Bilde",
+        "de": "Bild",
+        "nl": "Afbeelding"
+      }
+    },
+    {
+      "name": "filename",
+      "type": "string",
+      "title": {
+        "en": "Filename",
+        "no": "Filnavn",
+        "de": "Dateiname",
+        "nl": "Bestandsnaam"
+      },
+      "example": {
+        "en": "2026-06-28_12-30-00_ab12cd34.jpg"
+      }
+    },
+    {
+      "name": "path",
+      "type": "string",
+      "title": {
+        "en": "Path",
+        "no": "Sti",
+        "de": "Pfad",
+        "nl": "Pad"
+      },
+      "example": {
+        "en": "/userdata/cameras/front_door/2026-06-28_12-30-00_ab12cd34.jpg"
+      }
+    },
+    {
+      "name": "url",
+      "type": "string",
+      "title": {
+        "en": "Public URL",
+        "no": "Offentlig URL",
+        "de": "Öffentliche URL",
+        "nl": "Openbare URL"
+      },
+      "example": {
+        "en": "https://xxxx.connect.athom.com/app/com.ekdahl.mediastore/userdata/cameras/front_door/2026-06-28_12-30-00_ab12cd34.jpg"
+      }
+    },
+    {
+      "name": "created",
+      "type": "string",
+      "title": {
+        "en": "Created",
+        "no": "Opprettet",
+        "de": "Erstellt",
+        "nl": "Aangemaakt"
+      },
+      "example": {
+        "en": "2026-06-28T12:30:00.000Z"
+      }
+    }
+  ]
+}

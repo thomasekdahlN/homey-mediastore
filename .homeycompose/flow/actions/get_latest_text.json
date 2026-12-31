@@ -1,0 +1,105 @@
+{
+  "title": {
+    "en": "Get latest text",
+    "no": "Hent nyeste tekst",
+    "de": "Neuesten Text abrufen",
+    "nl": "Nieuwste tekst ophalen"
+  },
+  "titleFormatted": {
+    "en": "Get latest text from folder [[folder]]",
+    "no": "Hent nyeste tekst fra mappe [[folder]]",
+    "de": "Neuesten Text aus Ordner [[folder]] abrufen",
+    "nl": "Haal nieuwste tekst op uit map [[folder]]"
+  },
+  "hint": {
+    "en": "Returns the contents of the most recently stored text/log file from the given subfolder.",
+    "no": "Returnerer innholdet i den sist lagrede tekst-/loggfilen fra den angitte undermappen.",
+    "de": "Gibt den Inhalt der zuletzt gespeicherten Text-/Protokolldatei aus dem angegebenen Unterordner zurück.",
+    "nl": "Retourneert de inhoud van het meest recent opgeslagen tekst-/logbestand uit de opgegeven submap."
+  },
+  "args": [
+    {
+      "type": "autocomplete",
+      "name": "folder",
+      "title": {
+        "en": "Folder",
+        "no": "Mappe",
+        "de": "Ordner",
+        "nl": "Map"
+      },
+      "placeholder": {
+        "en": "Search folders…",
+        "no": "Søk i mapper…",
+        "de": "Ordner durchsuchen…",
+        "nl": "Mappen zoeken…"
+      }
+    }
+  ],
+  "tokens": [
+    {
+      "name": "content",
+      "type": "string",
+      "title": {
+        "en": "Content",
+        "no": "Innhold",
+        "de": "Inhalt",
+        "nl": "Inhoud"
+      },
+      "example": {
+        "en": "Hello world"
+      }
+    },
+    {
+      "name": "filename",
+      "type": "string",
+      "title": {
+        "en": "Filename",
+        "no": "Filnavn",
+        "de": "Dateiname",
+        "nl": "Bestandsnaam"
+      },
+      "example": {
+        "en": "2026-06-28_12-30-00_ab12cd34.log"
+      }
+    },
+    {
+      "name": "path",
+      "type": "string",
+      "title": {
+        "en": "Path",
+        "no": "Sti",
+        "de": "Pfad",
+        "nl": "Pad"
+      },
+      "example": {
+        "en": "/userdata/logs/2026-06-28_12-30-00_ab12cd34.log"
+      }
+    },
+    {
+      "name": "url",
+      "type": "string",
+      "title": {
+        "en": "Public URL",
+        "no": "Offentlig URL",
+        "de": "Öffentliche URL",
+        "nl": "Openbare URL"
+      },
+      "example": {
+        "en": "https://xxxx.connect.athom.com/app/com.ekdahl.mediastore/userdata/logs/2026-06-28_12-30-00_ab12cd34.log"
+      }
+    },
+    {
+      "name": "created",
+      "type": "string",
+      "title": {
+        "en": "Created",
+        "no": "Opprettet",
+        "de": "Erstellt",
+        "nl": "Aangemaakt"
+      },
+      "example": {
+        "en": "2026-06-28T12:30:00.000Z"
+      }
+    }
+  ]
+}

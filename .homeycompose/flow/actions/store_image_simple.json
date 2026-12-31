@@ -1,0 +1,58 @@
+{
+  "title": {
+    "en": "Save image",
+    "no": "Lagre bilde",
+    "de": "Bild speichern",
+    "nl": "Afbeelding opslaan"
+  },
+  "titleFormatted": {
+    "en": "Save image [[droptoken]] to folder [[folder]] labelled [[label]]",
+    "no": "Lagre bilde [[droptoken]] i mappe [[folder]] merket [[label]]",
+    "de": "Bild [[droptoken]] in Ordner [[folder]] speichern, beschriftet [[label]]",
+    "nl": "Sla afbeelding [[droptoken]] op in map [[folder]] met label [[label]]"
+  },
+  "hint": {
+    "en": "Stores the given image in the Media Store. Works in both Simple Flow and Advanced Flow.",
+    "no": "Lagrer det angitte bildet i Mediearkivet. Virker i både vanlig flyt og avansert flyt.",
+    "de": "Speichert das angegebene Bild im Media Store. Funktioniert sowohl in Einfacher Flow als auch in Erweitertem Flow.",
+    "nl": "Slaat de opgegeven afbeelding op in de Media Store. Werkt in zowel Eenvoudige Flow als Geavanceerde Flow."
+  },
+  "droptoken": [
+    "image"
+  ],
+  "args": [
+    {
+      "type": "autocomplete",
+      "name": "folder",
+      "title": {
+        "en": "Folder",
+        "no": "Mappe",
+        "de": "Ordner",
+        "nl": "Map"
+      },
+      "placeholder": {
+        "en": "Search folders…",
+        "no": "Søk i mapper…",
+        "de": "Ordner durchsuchen…",
+        "nl": "Mappen zoeken…"
+      }
+    },
+    {
+      "type": "text",
+      "name": "label",
+      "required": false,
+      "title": {
+        "en": "Label",
+        "no": "Etikett",
+        "de": "Etikett",
+        "nl": "Label"
+      },
+      "placeholder": {
+        "en": "optional, e.g. motion",
+        "no": "valgfritt, f.eks. bevegelse",
+        "de": "optional, z. B. Bewegung",
+        "nl": "optioneel, bijv. beweging"
+      }
+    }
+  ]
+}

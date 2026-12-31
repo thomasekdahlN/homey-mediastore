@@ -1,0 +1,1424 @@
+{
+  "_comment": "This file is generated. Please edit .homeycompose/app.json instead.",
+  "id": "com.ekdahl.mediastore",
+  "version": "1.1.0",
+  "compatibility": ">=12.4.0",
+  "sdk": 3,
+  "runtime": "nodejs",
+  "platforms": [
+    "local"
+  ],
+  "name": {
+    "en": "Media Store",
+    "no": "Mediearkiv",
+    "de": "Media Store",
+    "nl": "Media Store"
+  },
+  "description": {
+    "en": "Archive photos and log files from your Flows, with automatic cleanup.",
+    "no": "Arkiver bilder og loggfiler fra flytene dine, med automatisk opprydding.",
+    "de": "Archiviert Fotos und Protokolldateien aus deinen Flows, mit automatischer Bereinigung.",
+    "nl": "Archiveer foto's en logbestanden vanuit je Flows, met automatische opschoning."
+  },
+  "category": [
+    "tools"
+  ],
+  "brandColor": "#3B82F6",
+  "permissions": [],
+  "images": {
+    "small": "/assets/images/small.png",
+    "large": "/assets/images/large.png",
+    "xlarge": "/assets/images/xlarge.png"
+  },
+  "author": {
+    "name": "Thomas Ekdahl",
+    "email": "thomas@ekdahl.no"
+  },
+  "api": {
+    "getOverview": {
+      "method": "get",
+      "path": "/overview"
+    },
+    "createFolder": {
+      "method": "post",
+      "path": "/folders"
+    },
+    "getFiles": {
+      "method": "get",
+      "path": "/folders/:folder"
+    },
+    "renameFolder": {
+      "method": "put",
+      "path": "/folders/:folder/rename"
+    },
+    "deleteFolder": {
+      "method": "delete",
+      "path": "/folders/:folder"
+    },
+    "uploadImage": {
+      "method": "post",
+      "path": "/folders/:folder/upload"
+    },
+    "getFileData": {
+      "method": "get",
+      "path": "/folders/:folder/:filename/data"
+    },
+    "deleteFile": {
+      "method": "delete",
+      "path": "/folders/:folder/:filename"
+    },
+    "getFolderSettings": {
+      "method": "get",
+      "path": "/settings/folders/:folder"
+    },
+    "putFolderSettings": {
+      "method": "put",
+      "path": "/settings/folders/:folder"
+    }
+  },
+  "flow": {
+    "triggers": [
+      {
+        "title": {
+          "en": "A file was stored",
+          "no": "En fil ble lagret",
+          "de": "Eine Datei wurde gespeichert",
+          "nl": "Er is een bestand opgeslagen"
+        },
+        "hint": {
+          "en": "Fires whenever an image or text file is stored (from a Flow or uploaded in the app).",
+          "no": "Utløses når en bilde- eller tekstfil lagres (fra en flyt eller lastet opp i appen).",
+          "de": "Wird ausgelöst, wenn eine Bild- oder Textdatei gespeichert wird (aus einem Flow oder in der App hochgeladen).",
+          "nl": "Wordt geactiveerd wanneer een afbeeldings- of tekstbestand wordt opgeslagen (vanuit een Flow of geüpload in de app)."
+        },
+        "tokens": [
+          {
+            "name": "folder",
+            "type": "string",
+            "title": {
+              "en": "Folder",
+              "no": "Mappe",
+              "de": "Ordner",
+              "nl": "Map"
+            },
+            "example": {
+              "en": "cameras/front_door"
+            }
+          },
+          {
+            "name": "filename",
+            "type": "string",
+            "title": {
+              "en": "Filename",
+              "no": "Filnavn",
+              "de": "Dateiname",
+              "nl": "Bestandsnaam"
+            },
+            "example": {
+              "en": "2026-06-28_12-30-00_motion_ab12cd34.jpg"
+            }
+          },
+          {
+            "name": "url",
+            "type": "string",
+            "title": {
+              "en": "Public URL",
+              "no": "Offentlig URL",
+              "de": "Öffentliche URL",
+              "nl": "Openbare URL"
+            },
+            "example": {
+              "en": "https://xxxx.connect.athom.com/app/com.ekdahl.mediastore/userdata/cameras/front_door/2026-06-28_12-30-00_motion_ab12cd34.jpg"
+            }
+          },
+          {
+            "name": "isImage",
+            "type": "boolean",
+            "title": {
+              "en": "Is image",
+              "no": "Er bilde",
+              "de": "Ist Bild",
+              "nl": "Is afbeelding"
+            }
+          }
+        ],
+        "id": "file_stored"
+      },
+      {
+        "title": {
+          "en": "Files were auto-deleted",
+          "no": "Filer ble slettet automatisk",
+          "de": "Dateien wurden automatisch gelöscht",
+          "nl": "Bestanden zijn automatisch verwijderd"
+        },
+        "hint": {
+          "en": "Fires when a retention run deletes one or more files from a folder.",
+          "no": "Utløses når en oppryddingskjøring sletter én eller flere filer fra en mappe.",
+          "de": "Wird ausgelöst, wenn ein Aufbewahrungslauf eine oder mehrere Dateien aus einem Ordner löscht.",
+          "nl": "Wordt geactiveerd wanneer een opschoningsronde één of meer bestanden uit een map verwijdert."
+        },
+        "tokens": [
+          {
+            "name": "folder",
+            "type": "string",
+            "title": {
+              "en": "Folder",
+              "no": "Mappe",
+              "de": "Ordner",
+              "nl": "Map"
+            },
+            "example": {
+              "en": "cameras/front_door"
+            }
+          },
+          {
+            "name": "count",
+            "type": "number",
+            "title": {
+              "en": "Files deleted",
+              "no": "Filer slettet",
+              "de": "Gelöschte Dateien",
+              "nl": "Verwijderde bestanden"
+            },
+            "example": 5
+          },
+          {
+            "name": "reason",
+            "type": "string",
+            "title": {
+              "en": "Reason",
+              "no": "Årsak",
+              "de": "Grund",
+              "nl": "Reden"
+            },
+            "example": {
+              "en": "age, count"
+            }
+          }
+        ],
+        "id": "retention_cleaned"
+      },
+      {
+        "title": {
+          "en": "Storage is running low",
+          "no": "Lagringen begynner å bli full",
+          "de": "Speicherplatz wird knapp",
+          "nl": "Opslag raakt bijna vol"
+        },
+        "hint": {
+          "en": "Fires when a retention run detects device storage at or above a folder's low-storage threshold.",
+          "no": "Utløses når en oppryddingskjøring oppdager at enhetslagringen er på eller over en mappes terskel for lav lagring.",
+          "de": "Wird ausgelöst, wenn ein Aufbewahrungslauf feststellt, dass der Gerätespeicher den Schwellenwert für niedrigen Speicherplatz eines Ordners erreicht oder überschreitet.",
+          "nl": "Wordt geactiveerd wanneer een opschoningsronde vaststelt dat de apparaatopslag op of boven de drempel voor lage opslag van een map ligt."
+        },
+        "tokens": [
+          {
+            "name": "usedPercent",
+            "type": "number",
+            "title": {
+              "en": "Storage used (%)",
+              "no": "Lagring brukt (%)",
+              "de": "Speicher belegt (%)",
+              "nl": "Opslag gebruikt (%)"
+            },
+            "example": 92
+          }
+        ],
+        "id": "storage_low"
+      }
+    ],
+    "actions": [
+      {
+        "title": {
+          "en": "Get image by filename",
+          "no": "Hent bilde etter filnavn",
+          "de": "Bild nach Dateiname abrufen",
+          "nl": "Afbeelding ophalen op bestandsnaam"
+        },
+        "titleFormatted": {
+          "en": "Get image [[filename]] from folder [[folder]]",
+          "no": "Hent bilde [[filename]] fra mappe [[folder]]",
+          "de": "Bild [[filename]] aus Ordner [[folder]] abrufen",
+          "nl": "Haal afbeelding [[filename]] op uit map [[folder]]"
+        },
+        "hint": {
+          "en": "Returns a specific stored image by filename as an image token. Fails if the file does not exist.",
+          "no": "Returnerer et bestemt lagret bilde etter filnavn som et bilde-token. Feiler hvis filen ikke finnes.",
+          "de": "Gibt ein bestimmtes gespeichertes Bild anhand des Dateinamens als Bild-Token zurück. Schlägt fehl, wenn die Datei nicht existiert.",
+          "nl": "Retourneert een specifieke opgeslagen afbeelding via de bestandsnaam als een afbeeldingstoken. Mislukt als het bestand niet bestaat."
+        },
+        "args": [
+          {
+            "type": "autocomplete",
+            "name": "folder",
+            "title": {
+              "en": "Folder",
+              "no": "Mappe",
+              "de": "Ordner",
+              "nl": "Map"
+            },
+            "placeholder": {
+              "en": "Search folders…",
+              "no": "Søk i mapper…",
+              "de": "Ordner durchsuchen…",
+              "nl": "Mappen zoeken…"
+            }
+          },
+          {
+            "type": "text",
+            "name": "filename",
+            "title": {
+              "en": "Filename",
+              "no": "Filnavn",
+              "de": "Dateiname",
+              "nl": "Bestandsnaam"
+            },
+            "placeholder": {
+              "en": "2026-06-28_12-30-00_ab12cd34.jpg"
+            }
+          }
+        ],
+        "tokens": [
+          {
+            "name": "image",
+            "type": "image",
+            "title": {
+              "en": "Image",
+              "no": "Bilde",
+              "de": "Bild",
+              "nl": "Afbeelding"
+            }
+          },
+          {
+            "name": "path",
+            "type": "string",
+            "title": {
+              "en": "Path",
+              "no": "Sti",
+              "de": "Pfad",
+              "nl": "Pad"
+            },
+            "example": {
+              "en": "/userdata/cameras/front_door/2026-06-28_12-30-00_ab12cd34.jpg"
+            }
+          },
+          {
+            "name": "url",
+            "type": "string",
+            "title": {
+              "en": "Public URL",
+              "no": "Offentlig URL",
+              "de": "Öffentliche URL",
+              "nl": "Openbare URL"
+            },
+            "example": {
+              "en": "https://xxxx.connect.athom.com/app/com.ekdahl.mediastore/userdata/cameras/front_door/2026-06-28_12-30-00_ab12cd34.jpg"
+            }
+          }
+        ],
+        "id": "get_image_by_name"
+      },
+      {
+        "title": {
+          "en": "Get image by filename",
+          "no": "Hent bilde etter filnavn",
+          "de": "Bild nach Dateiname abrufen",
+          "nl": "Afbeelding ophalen op bestandsnaam"
+        },
+        "titleFormatted": {
+          "en": "Get image [[filename]] from folder [[folder]]",
+          "no": "Hent bilde [[filename]] fra mappe [[folder]]",
+          "de": "Bild [[filename]] aus Ordner [[folder]] abrufen",
+          "nl": "Haal afbeelding [[filename]] op uit map [[folder]]"
+        },
+        "hint": {
+          "en": "Fetches a specific image by filename and updates the shared tags «Last image», «Last image URL» and «Last image filename». Works in Simple Flow and Advanced Flow.",
+          "no": "Henter et bestemt bilde etter filnavn og oppdaterer de delte taggene «Siste bilde», «Siste bilde-URL» og «Siste bildefilnavn». Virker i vanlig flyt og avansert flyt.",
+          "de": "Ruft ein bestimmtes Bild anhand des Dateinamens ab und aktualisiert die gemeinsamen Tags «Neuestes Bild», «Neuestes Bild-URL» und «Neuester Bilddateiname». Funktioniert in Einfacher Flow und Erweitertem Flow.",
+          "nl": "Haalt een specifieke afbeelding op via de bestandsnaam en werkt de gedeelde tags «Laatste afbeelding», «Laatste afbeelding-URL» en «Laatste afbeeldingsbestandsnaam» bij. Werkt in Eenvoudige Flow en Geavanceerde Flow."
+        },
+        "args": [
+          {
+            "type": "autocomplete",
+            "name": "folder",
+            "title": {
+              "en": "Folder",
+              "no": "Mappe",
+              "de": "Ordner",
+              "nl": "Map"
+            },
+            "placeholder": {
+              "en": "Search folders…",
+              "no": "Søk i mapper…",
+              "de": "Ordner durchsuchen…",
+              "nl": "Mappen zoeken…"
+            }
+          },
+          {
+            "type": "text",
+            "name": "filename",
+            "title": {
+              "en": "Filename",
+              "no": "Filnavn",
+              "de": "Dateiname",
+              "nl": "Bestandsnaam"
+            },
+            "placeholder": {
+              "en": "2026-06-28_12-30-00_ab12cd34.jpg"
+            }
+          }
+        ],
+        "id": "get_image_by_name_simple"
+      },
+      {
+        "title": {
+          "en": "Get latest image",
+          "no": "Hent nyeste bilde",
+          "de": "Neuestes Bild abrufen",
+          "nl": "Nieuwste afbeelding ophalen"
+        },
+        "titleFormatted": {
+          "en": "Get latest image from folder [[folder]]",
+          "no": "Hent nyeste bilde fra mappe [[folder]]",
+          "de": "Neuestes Bild aus Ordner [[folder]] abrufen",
+          "nl": "Haal nieuwste afbeelding op uit map [[folder]]"
+        },
+        "hint": {
+          "en": "Returns the most recently stored image from the given subfolder as an image token.",
+          "no": "Returnerer det sist lagrede bildet fra den angitte undermappen som et bilde-token.",
+          "de": "Gibt das zuletzt gespeicherte Bild aus dem angegebenen Unterordner als Bild-Token zurück.",
+          "nl": "Retourneert de meest recent opgeslagen afbeelding uit de opgegeven submap als een afbeeldingstoken."
+        },
+        "args": [
+          {
+            "type": "autocomplete",
+            "name": "folder",
+            "title": {
+              "en": "Folder",
+              "no": "Mappe",
+              "de": "Ordner",
+              "nl": "Map"
+            },
+            "placeholder": {
+              "en": "Search folders…",
+              "no": "Søk i mapper…",
+              "de": "Ordner durchsuchen…",
+              "nl": "Mappen zoeken…"
+            }
+          }
+        ],
+        "tokens": [
+          {
+            "name": "image",
+            "type": "image",
+            "title": {
+              "en": "Image",
+              "no": "Bilde",
+              "de": "Bild",
+              "nl": "Afbeelding"
+            }
+          },
+          {
+            "name": "filename",
+            "type": "string",
+            "title": {
+              "en": "Filename",
+              "no": "Filnavn",
+              "de": "Dateiname",
+              "nl": "Bestandsnaam"
+            },
+            "example": {
+              "en": "2026-06-28_12-30-00_ab12cd34.jpg"
+            }
+          },
+          {
+            "name": "path",
+            "type": "string",
+            "title": {
+              "en": "Path",
+              "no": "Sti",
+              "de": "Pfad",
+              "nl": "Pad"
+            },
+            "example": {
+              "en": "/userdata/cameras/front_door/2026-06-28_12-30-00_ab12cd34.jpg"
+            }
+          },
+          {
+            "name": "url",
+            "type": "string",
+            "title": {
+              "en": "Public URL",
+              "no": "Offentlig URL",
+              "de": "Öffentliche URL",
+              "nl": "Openbare URL"
+            },
+            "example": {
+              "en": "https://xxxx.connect.athom.com/app/com.ekdahl.mediastore/userdata/cameras/front_door/2026-06-28_12-30-00_ab12cd34.jpg"
+            }
+          },
+          {
+            "name": "created",
+            "type": "string",
+            "title": {
+              "en": "Created",
+              "no": "Opprettet",
+              "de": "Erstellt",
+              "nl": "Aangemaakt"
+            },
+            "example": {
+              "en": "2026-06-28T12:30:00.000Z"
+            }
+          }
+        ],
+        "id": "get_latest_image"
+      },
+      {
+        "title": {
+          "en": "Get latest image",
+          "no": "Hent nyeste bilde",
+          "de": "Neuestes Bild abrufen",
+          "nl": "Nieuwste afbeelding ophalen"
+        },
+        "titleFormatted": {
+          "en": "Get latest image from folder [[folder]]",
+          "no": "Hent nyeste bilde fra mappe [[folder]]",
+          "de": "Neuestes Bild aus Ordner [[folder]] abrufen",
+          "nl": "Haal nieuwste afbeelding op uit map [[folder]]"
+        },
+        "hint": {
+          "en": "Fetches the newest image and updates the shared tags «Last image», «Last image URL» and «Last image filename». Works in Simple Flow and Advanced Flow.",
+          "no": "Henter det nyeste bildet og oppdaterer de delte taggene «Siste bilde», «Siste bilde-URL» og «Siste bildefilnavn». Virker i vanlig flyt og avansert flyt.",
+          "de": "Ruft das neueste Bild ab und aktualisiert die gemeinsamen Tags «Neuestes Bild», «Neuestes Bild-URL» und «Neuester Bilddateiname». Funktioniert in Einfacher Flow und Erweitertem Flow.",
+          "nl": "Haalt de nieuwste afbeelding op en werkt de gedeelde tags «Laatste afbeelding», «Laatste afbeelding-URL» en «Laatste afbeeldingsbestandsnaam» bij. Werkt in Eenvoudige Flow en Geavanceerde Flow."
+        },
+        "args": [
+          {
+            "type": "autocomplete",
+            "name": "folder",
+            "title": {
+              "en": "Folder",
+              "no": "Mappe",
+              "de": "Ordner",
+              "nl": "Map"
+            },
+            "placeholder": {
+              "en": "Search folders…",
+              "no": "Søk i mapper…",
+              "de": "Ordner durchsuchen…",
+              "nl": "Mappen zoeken…"
+            }
+          }
+        ],
+        "id": "get_latest_image_simple"
+      },
+      {
+        "title": {
+          "en": "Get latest text",
+          "no": "Hent nyeste tekst",
+          "de": "Neuesten Text abrufen",
+          "nl": "Nieuwste tekst ophalen"
+        },
+        "titleFormatted": {
+          "en": "Get latest text from folder [[folder]]",
+          "no": "Hent nyeste tekst fra mappe [[folder]]",
+          "de": "Neuesten Text aus Ordner [[folder]] abrufen",
+          "nl": "Haal nieuwste tekst op uit map [[folder]]"
+        },
+        "hint": {
+          "en": "Returns the contents of the most recently stored text/log file from the given subfolder.",
+          "no": "Returnerer innholdet i den sist lagrede tekst-/loggfilen fra den angitte undermappen.",
+          "de": "Gibt den Inhalt der zuletzt gespeicherten Text-/Protokolldatei aus dem angegebenen Unterordner zurück.",
+          "nl": "Retourneert de inhoud van het meest recent opgeslagen tekst-/logbestand uit de opgegeven submap."
+        },
+        "args": [
+          {
+            "type": "autocomplete",
+            "name": "folder",
+            "title": {
+              "en": "Folder",
+              "no": "Mappe",
+              "de": "Ordner",
+              "nl": "Map"
+            },
+            "placeholder": {
+              "en": "Search folders…",
+              "no": "Søk i mapper…",
+              "de": "Ordner durchsuchen…",
+              "nl": "Mappen zoeken…"
+            }
+          }
+        ],
+        "tokens": [
+          {
+            "name": "content",
+            "type": "string",
+            "title": {
+              "en": "Content",
+              "no": "Innhold",
+              "de": "Inhalt",
+              "nl": "Inhoud"
+            },
+            "example": {
+              "en": "Hello world"
+            }
+          },
+          {
+            "name": "filename",
+            "type": "string",
+            "title": {
+              "en": "Filename",
+              "no": "Filnavn",
+              "de": "Dateiname",
+              "nl": "Bestandsnaam"
+            },
+            "example": {
+              "en": "2026-06-28_12-30-00_ab12cd34.log"
+            }
+          },
+          {
+            "name": "path",
+            "type": "string",
+            "title": {
+              "en": "Path",
+              "no": "Sti",
+              "de": "Pfad",
+              "nl": "Pad"
+            },
+            "example": {
+              "en": "/userdata/logs/2026-06-28_12-30-00_ab12cd34.log"
+            }
+          },
+          {
+            "name": "url",
+            "type": "string",
+            "title": {
+              "en": "Public URL",
+              "no": "Offentlig URL",
+              "de": "Öffentliche URL",
+              "nl": "Openbare URL"
+            },
+            "example": {
+              "en": "https://xxxx.connect.athom.com/app/com.ekdahl.mediastore/userdata/logs/2026-06-28_12-30-00_ab12cd34.log"
+            }
+          },
+          {
+            "name": "created",
+            "type": "string",
+            "title": {
+              "en": "Created",
+              "no": "Opprettet",
+              "de": "Erstellt",
+              "nl": "Aangemaakt"
+            },
+            "example": {
+              "en": "2026-06-28T12:30:00.000Z"
+            }
+          }
+        ],
+        "id": "get_latest_text"
+      },
+      {
+        "title": {
+          "en": "Get latest text",
+          "no": "Hent nyeste tekst",
+          "de": "Neuesten Text abrufen",
+          "nl": "Nieuwste tekst ophalen"
+        },
+        "titleFormatted": {
+          "en": "Get latest text from folder [[folder]]",
+          "no": "Hent nyeste tekst fra mappe [[folder]]",
+          "de": "Neuesten Text aus Ordner [[folder]] abrufen",
+          "nl": "Haal nieuwste tekst op uit map [[folder]]"
+        },
+        "hint": {
+          "en": "Fetches the newest text file and updates the shared tags «Last text» and «Last text URL». Works in Simple Flow and Advanced Flow.",
+          "no": "Henter den nyeste tekstfilen og oppdaterer de delte taggene «Siste tekst» og «Siste tekst-URL». Virker i vanlig flyt og avansert flyt.",
+          "de": "Ruft die neueste Textdatei ab und aktualisiert die gemeinsamen Tags «Neuester Text» und «Neuester Text-URL». Funktioniert in Einfacher Flow und Erweitertem Flow.",
+          "nl": "Haalt het nieuwste tekstbestand op en werkt de gedeelde tags «Laatste tekst» en «Laatste tekst-URL» bij. Werkt in Eenvoudige Flow en Geavanceerde Flow."
+        },
+        "args": [
+          {
+            "type": "autocomplete",
+            "name": "folder",
+            "title": {
+              "en": "Folder",
+              "no": "Mappe",
+              "de": "Ordner",
+              "nl": "Map"
+            },
+            "placeholder": {
+              "en": "Search folders…",
+              "no": "Søk i mapper…",
+              "de": "Ordner durchsuchen…",
+              "nl": "Mappen zoeken…"
+            }
+          }
+        ],
+        "id": "get_latest_text_simple"
+      },
+      {
+        "title": {
+          "en": "Get Nth latest image",
+          "no": "Hent N-te nyeste bilde",
+          "de": "N-tes neuestes Bild abrufen",
+          "nl": "N-de nieuwste afbeelding ophalen"
+        },
+        "titleFormatted": {
+          "en": "Get image number [[index]] (newest first) from folder [[folder]]",
+          "no": "Hent bilde nummer [[index]] (nyeste først) fra mappe [[folder]]",
+          "de": "Bild Nummer [[index]] (neuestes zuerst) aus Ordner [[folder]] abrufen",
+          "nl": "Haal afbeelding nummer [[index]] (nieuwste eerst) op uit map [[folder]]"
+        },
+        "hint": {
+          "en": "Returns the Nth most recent image as an image token. 1 = latest, 2 = second latest, etc.",
+          "no": "Returnerer det N-te nyeste bildet som et bilde-token. 1 = nyeste, 2 = nest nyeste, osv.",
+          "de": "Gibt das N-te neueste Bild als Bild-Token zurück. 1 = neuestes, 2 = zweitneuestes usw.",
+          "nl": "Retourneert de N-de meest recente afbeelding als een afbeeldingstoken. 1 = nieuwste, 2 = op één na nieuwste, enz."
+        },
+        "args": [
+          {
+            "type": "autocomplete",
+            "name": "folder",
+            "title": {
+              "en": "Folder",
+              "no": "Mappe",
+              "de": "Ordner",
+              "nl": "Map"
+            },
+            "placeholder": {
+              "en": "Search folders…",
+              "no": "Søk i mapper…",
+              "de": "Ordner durchsuchen…",
+              "nl": "Mappen zoeken…"
+            }
+          },
+          {
+            "type": "number",
+            "name": "index",
+            "title": {
+              "en": "Index",
+              "no": "Indeks",
+              "de": "Index",
+              "nl": "Index"
+            },
+            "min": 1,
+            "step": 1,
+            "placeholder": {
+              "en": "1 = latest",
+              "no": "1 = nyeste",
+              "de": "1 = neuestes",
+              "nl": "1 = nieuwste"
+            }
+          }
+        ],
+        "tokens": [
+          {
+            "name": "image",
+            "type": "image",
+            "title": {
+              "en": "Image",
+              "no": "Bilde",
+              "de": "Bild",
+              "nl": "Afbeelding"
+            }
+          },
+          {
+            "name": "filename",
+            "type": "string",
+            "title": {
+              "en": "Filename",
+              "no": "Filnavn",
+              "de": "Dateiname",
+              "nl": "Bestandsnaam"
+            },
+            "example": {
+              "en": "2026-06-28_12-30-00_ab12cd34.jpg"
+            }
+          },
+          {
+            "name": "path",
+            "type": "string",
+            "title": {
+              "en": "Path",
+              "no": "Sti",
+              "de": "Pfad",
+              "nl": "Pad"
+            },
+            "example": {
+              "en": "/userdata/cameras/front_door/2026-06-28_12-30-00_ab12cd34.jpg"
+            }
+          },
+          {
+            "name": "url",
+            "type": "string",
+            "title": {
+              "en": "Public URL",
+              "no": "Offentlig URL",
+              "de": "Öffentliche URL",
+              "nl": "Openbare URL"
+            },
+            "example": {
+              "en": "https://xxxx.connect.athom.com/app/com.ekdahl.mediastore/userdata/cameras/front_door/2026-06-28_12-30-00_ab12cd34.jpg"
+            }
+          },
+          {
+            "name": "created",
+            "type": "string",
+            "title": {
+              "en": "Created",
+              "no": "Opprettet",
+              "de": "Erstellt",
+              "nl": "Aangemaakt"
+            },
+            "example": {
+              "en": "2026-06-28T12:30:00.000Z"
+            }
+          }
+        ],
+        "id": "get_nth_latest_image"
+      },
+      {
+        "title": {
+          "en": "Get Nth latest image",
+          "no": "Hent N-te nyeste bilde",
+          "de": "N-tes neuestes Bild abrufen",
+          "nl": "N-de nieuwste afbeelding ophalen"
+        },
+        "titleFormatted": {
+          "en": "Get image number [[index]] (newest first) from folder [[folder]]",
+          "no": "Hent bilde nummer [[index]] (nyeste først) fra mappe [[folder]]",
+          "de": "Bild Nummer [[index]] (neuestes zuerst) aus Ordner [[folder]] abrufen",
+          "nl": "Haal afbeelding nummer [[index]] (nieuwste eerst) op uit map [[folder]]"
+        },
+        "hint": {
+          "en": "Fetches the Nth most recent image (1 = latest) and updates the shared tags «Last image», «Last image URL» and «Last image filename». Works in Simple Flow and Advanced Flow.",
+          "no": "Henter det N-te nyeste bildet (1 = nyeste) og oppdaterer de delte taggene «Siste bilde», «Siste bilde-URL» og «Siste bildefilnavn». Virker i vanlig flyt og avansert flyt.",
+          "de": "Ruft das N-te neueste Bild ab (1 = neuestes) und aktualisiert die gemeinsamen Tags «Neuestes Bild», «Neuestes Bild-URL» und «Neuester Bilddateiname». Funktioniert in Einfacher Flow und Erweitertem Flow.",
+          "nl": "Haalt de N-de meest recente afbeelding op (1 = nieuwste) en werkt de gedeelde tags «Laatste afbeelding», «Laatste afbeelding-URL» en «Laatste afbeeldingsbestandsnaam» bij. Werkt in Eenvoudige Flow en Geavanceerde Flow."
+        },
+        "args": [
+          {
+            "type": "autocomplete",
+            "name": "folder",
+            "title": {
+              "en": "Folder",
+              "no": "Mappe",
+              "de": "Ordner",
+              "nl": "Map"
+            },
+            "placeholder": {
+              "en": "Search folders…",
+              "no": "Søk i mapper…",
+              "de": "Ordner durchsuchen…",
+              "nl": "Mappen zoeken…"
+            }
+          },
+          {
+            "type": "number",
+            "name": "index",
+            "title": {
+              "en": "Index",
+              "no": "Indeks",
+              "de": "Index",
+              "nl": "Index"
+            },
+            "min": 1,
+            "step": 1,
+            "placeholder": {
+              "en": "1 = latest",
+              "no": "1 = nyeste",
+              "de": "1 = neuestes",
+              "nl": "1 = nieuwste"
+            }
+          }
+        ],
+        "id": "get_nth_latest_image_simple"
+      },
+      {
+        "title": {
+          "en": "Save image",
+          "no": "Lagre bilde",
+          "de": "Bild speichern",
+          "nl": "Afbeelding opslaan"
+        },
+        "titleFormatted": {
+          "en": "Save image [[droptoken]] to folder [[folder]] labelled [[label]]",
+          "no": "Lagre bilde [[droptoken]] i mappe [[folder]] merket [[label]]",
+          "de": "Bild [[droptoken]] in Ordner [[folder]] speichern, beschriftet [[label]]",
+          "nl": "Sla afbeelding [[droptoken]] op in map [[folder]] met label [[label]]"
+        },
+        "hint": {
+          "en": "Stores the given image token into the Media Store, in the given (nestable) folder. Label is optional.",
+          "no": "Lagrer det angitte bilde-tokenet i Mediearkivet, i den angitte (nestbare) mappen. Etikett er valgfri.",
+          "de": "Speichert das angegebene Bild-Token im Media Store, im angegebenen (verschachtelbaren) Ordner. Etikett ist optional.",
+          "nl": "Slaat het opgegeven afbeeldingstoken op in de Media Store, in de opgegeven (nestbare) map. Label is optioneel."
+        },
+        "droptoken": [
+          "image"
+        ],
+        "args": [
+          {
+            "type": "autocomplete",
+            "name": "folder",
+            "title": {
+              "en": "Folder",
+              "no": "Mappe",
+              "de": "Ordner",
+              "nl": "Map"
+            },
+            "placeholder": {
+              "en": "Search folders…",
+              "no": "Søk i mapper…",
+              "de": "Ordner durchsuchen…",
+              "nl": "Mappen zoeken…"
+            }
+          },
+          {
+            "type": "text",
+            "name": "label",
+            "required": false,
+            "title": {
+              "en": "Label",
+              "no": "Etikett",
+              "de": "Etikett",
+              "nl": "Label"
+            },
+            "placeholder": {
+              "en": "optional, e.g. motion",
+              "no": "valgfritt, f.eks. bevegelse",
+              "de": "optional, z. B. Bewegung",
+              "nl": "optioneel, bijv. beweging"
+            }
+          }
+        ],
+        "tokens": [
+          {
+            "name": "path",
+            "type": "string",
+            "title": {
+              "en": "Saved path",
+              "no": "Lagret sti",
+              "de": "Gespeicherter Pfad",
+              "nl": "Opgeslagen pad"
+            },
+            "example": {
+              "en": "/userdata/cameras/front_door/2026-06-28_12-30-00_motion_ab12cd34.jpg"
+            }
+          },
+          {
+            "name": "filename",
+            "type": "string",
+            "title": {
+              "en": "Filename",
+              "no": "Filnavn",
+              "de": "Dateiname",
+              "nl": "Bestandsnaam"
+            },
+            "example": {
+              "en": "2026-06-28_12-30-00_motion_ab12cd34.jpg"
+            }
+          },
+          {
+            "name": "url",
+            "type": "string",
+            "title": {
+              "en": "Public URL",
+              "no": "Offentlig URL",
+              "de": "Öffentliche URL",
+              "nl": "Openbare URL"
+            },
+            "example": {
+              "en": "https://xxxx.connect.athom.com/app/com.ekdahl.mediastore/userdata/cameras/front_door/2026-06-28_12-30-00_motion_ab12cd34.jpg"
+            }
+          }
+        ],
+        "id": "store_image"
+      },
+      {
+        "title": {
+          "en": "Save image",
+          "no": "Lagre bilde",
+          "de": "Bild speichern",
+          "nl": "Afbeelding opslaan"
+        },
+        "titleFormatted": {
+          "en": "Save image [[droptoken]] to folder [[folder]] labelled [[label]]",
+          "no": "Lagre bilde [[droptoken]] i mappe [[folder]] merket [[label]]",
+          "de": "Bild [[droptoken]] in Ordner [[folder]] speichern, beschriftet [[label]]",
+          "nl": "Sla afbeelding [[droptoken]] op in map [[folder]] met label [[label]]"
+        },
+        "hint": {
+          "en": "Stores the given image in the Media Store. Works in both Simple Flow and Advanced Flow.",
+          "no": "Lagrer det angitte bildet i Mediearkivet. Virker i både vanlig flyt og avansert flyt.",
+          "de": "Speichert das angegebene Bild im Media Store. Funktioniert sowohl in Einfacher Flow als auch in Erweitertem Flow.",
+          "nl": "Slaat de opgegeven afbeelding op in de Media Store. Werkt in zowel Eenvoudige Flow als Geavanceerde Flow."
+        },
+        "droptoken": [
+          "image"
+        ],
+        "args": [
+          {
+            "type": "autocomplete",
+            "name": "folder",
+            "title": {
+              "en": "Folder",
+              "no": "Mappe",
+              "de": "Ordner",
+              "nl": "Map"
+            },
+            "placeholder": {
+              "en": "Search folders…",
+              "no": "Søk i mapper…",
+              "de": "Ordner durchsuchen…",
+              "nl": "Mappen zoeken…"
+            }
+          },
+          {
+            "type": "text",
+            "name": "label",
+            "required": false,
+            "title": {
+              "en": "Label",
+              "no": "Etikett",
+              "de": "Etikett",
+              "nl": "Label"
+            },
+            "placeholder": {
+              "en": "optional, e.g. motion",
+              "no": "valgfritt, f.eks. bevegelse",
+              "de": "optional, z. B. Bewegung",
+              "nl": "optioneel, bijv. beweging"
+            }
+          }
+        ],
+        "id": "store_image_simple"
+      },
+      {
+        "title": {
+          "en": "Save text",
+          "no": "Lagre tekst",
+          "de": "Text speichern",
+          "nl": "Tekst opslaan"
+        },
+        "titleFormatted": {
+          "en": "Save text [[text]] to folder [[folder]] as [[format]] labelled [[label]]",
+          "no": "Lagre tekst [[text]] i mappe [[folder]] som [[format]] merket [[label]]",
+          "de": "Text [[text]] in Ordner [[folder]] als [[format]] speichern, beschriftet [[label]]",
+          "nl": "Sla tekst [[text]] op in map [[folder]] als [[format]] met label [[label]]"
+        },
+        "hint": {
+          "en": "Stores the given text as a file (txt, log, json or csv) into the Media Store. Label is optional.",
+          "no": "Lagrer den angitte teksten som en fil (txt, log, json eller csv) i Mediearkivet. Etikett er valgfri.",
+          "de": "Speichert den angegebenen Text als Datei (txt, log, json oder csv) im Media Store. Etikett ist optional.",
+          "nl": "Slaat de opgegeven tekst op als bestand (txt, log, json of csv) in de Media Store. Label is optioneel."
+        },
+        "args": [
+          {
+            "type": "text",
+            "name": "text",
+            "title": {
+              "en": "Text",
+              "no": "Tekst",
+              "de": "Text",
+              "nl": "Tekst"
+            },
+            "placeholder": {
+              "en": "Text to store",
+              "no": "Tekst som skal lagres",
+              "de": "Zu speichernder Text",
+              "nl": "Op te slaan tekst"
+            }
+          },
+          {
+            "type": "autocomplete",
+            "name": "folder",
+            "title": {
+              "en": "Folder",
+              "no": "Mappe",
+              "de": "Ordner",
+              "nl": "Map"
+            },
+            "placeholder": {
+              "en": "Search folders…",
+              "no": "Søk i mapper…",
+              "de": "Ordner durchsuchen…",
+              "nl": "Mappen zoeken…"
+            }
+          },
+          {
+            "type": "dropdown",
+            "name": "format",
+            "title": {
+              "en": "Format",
+              "no": "Format",
+              "de": "Format",
+              "nl": "Formaat"
+            },
+            "values": [
+              {
+                "id": "txt",
+                "label": {
+                  "en": "Text (.txt)",
+                  "no": "Tekst (.txt)",
+                  "de": "Text (.txt)",
+                  "nl": "Tekst (.txt)"
+                }
+              },
+              {
+                "id": "log",
+                "label": {
+                  "en": "Log (.log)",
+                  "no": "Logg (.log)",
+                  "de": "Protokoll (.log)",
+                  "nl": "Logboek (.log)"
+                }
+              },
+              {
+                "id": "json",
+                "label": {
+                  "en": "JSON (.json)",
+                  "no": "JSON (.json)",
+                  "de": "JSON (.json)",
+                  "nl": "JSON (.json)"
+                }
+              },
+              {
+                "id": "csv",
+                "label": {
+                  "en": "CSV (.csv)",
+                  "no": "CSV (.csv)",
+                  "de": "CSV (.csv)",
+                  "nl": "CSV (.csv)"
+                }
+              }
+            ]
+          },
+          {
+            "type": "text",
+            "name": "label",
+            "required": false,
+            "title": {
+              "en": "Label",
+              "no": "Etikett",
+              "de": "Etikett",
+              "nl": "Label"
+            },
+            "placeholder": {
+              "en": "optional, e.g. status",
+              "no": "valgfritt, f.eks. status",
+              "de": "optional, z. B. Status",
+              "nl": "optioneel, bijv. status"
+            }
+          }
+        ],
+        "tokens": [
+          {
+            "name": "path",
+            "type": "string",
+            "title": {
+              "en": "Saved path",
+              "no": "Lagret sti",
+              "de": "Gespeicherter Pfad",
+              "nl": "Opgeslagen pad"
+            },
+            "example": {
+              "en": "/userdata/logs/2026-06-28_12-30-00_status_ab12cd34.log"
+            }
+          },
+          {
+            "name": "filename",
+            "type": "string",
+            "title": {
+              "en": "Filename",
+              "no": "Filnavn",
+              "de": "Dateiname",
+              "nl": "Bestandsnaam"
+            },
+            "example": {
+              "en": "2026-06-28_12-30-00_status_ab12cd34.log"
+            }
+          },
+          {
+            "name": "url",
+            "type": "string",
+            "title": {
+              "en": "Public URL",
+              "no": "Offentlig URL",
+              "de": "Öffentliche URL",
+              "nl": "Openbare URL"
+            },
+            "example": {
+              "en": "https://xxxx.connect.athom.com/app/com.ekdahl.mediastore/userdata/logs/2026-06-28_12-30-00_status_ab12cd34.log"
+            }
+          }
+        ],
+        "id": "store_text"
+      },
+      {
+        "title": {
+          "en": "Save text",
+          "no": "Lagre tekst",
+          "de": "Text speichern",
+          "nl": "Tekst opslaan"
+        },
+        "titleFormatted": {
+          "en": "Save text [[text]] to folder [[folder]] as [[format]] labelled [[label]]",
+          "no": "Lagre tekst [[text]] i mappe [[folder]] som [[format]] merket [[label]]",
+          "de": "Text [[text]] in Ordner [[folder]] als [[format]] speichern, beschriftet [[label]]",
+          "nl": "Sla tekst [[text]] op in map [[folder]] als [[format]] met label [[label]]"
+        },
+        "hint": {
+          "en": "Stores the given text as a file in the Media Store. Works in both Simple Flow and Advanced Flow.",
+          "no": "Lagrer den angitte teksten som en fil i Mediearkivet. Virker i både vanlig flyt og avansert flyt.",
+          "de": "Speichert den angegebenen Text als Datei im Media Store. Funktioniert sowohl in Einfacher Flow als auch in Erweitertem Flow.",
+          "nl": "Slaat de opgegeven tekst op als bestand in de Media Store. Werkt in zowel Eenvoudige Flow als Geavanceerde Flow."
+        },
+        "args": [
+          {
+            "type": "text",
+            "name": "text",
+            "title": {
+              "en": "Text",
+              "no": "Tekst",
+              "de": "Text",
+              "nl": "Tekst"
+            },
+            "placeholder": {
+              "en": "Text to store",
+              "no": "Tekst som skal lagres",
+              "de": "Zu speichernder Text",
+              "nl": "Op te slaan tekst"
+            }
+          },
+          {
+            "type": "autocomplete",
+            "name": "folder",
+            "title": {
+              "en": "Folder",
+              "no": "Mappe",
+              "de": "Ordner",
+              "nl": "Map"
+            },
+            "placeholder": {
+              "en": "Search folders…",
+              "no": "Søk i mapper…",
+              "de": "Ordner durchsuchen…",
+              "nl": "Mappen zoeken…"
+            }
+          },
+          {
+            "type": "dropdown",
+            "name": "format",
+            "title": {
+              "en": "Format",
+              "no": "Format",
+              "de": "Format",
+              "nl": "Formaat"
+            },
+            "values": [
+              {
+                "id": "txt",
+                "label": {
+                  "en": "Text (.txt)",
+                  "no": "Tekst (.txt)",
+                  "de": "Text (.txt)",
+                  "nl": "Tekst (.txt)"
+                }
+              },
+              {
+                "id": "log",
+                "label": {
+                  "en": "Log (.log)",
+                  "no": "Logg (.log)",
+                  "de": "Protokoll (.log)",
+                  "nl": "Logboek (.log)"
+                }
+              },
+              {
+                "id": "json",
+                "label": {
+                  "en": "JSON (.json)",
+                  "no": "JSON (.json)",
+                  "de": "JSON (.json)",
+                  "nl": "JSON (.json)"
+                }
+              },
+              {
+                "id": "csv",
+                "label": {
+                  "en": "CSV (.csv)",
+                  "no": "CSV (.csv)",
+                  "de": "CSV (.csv)",
+                  "nl": "CSV (.csv)"
+                }
+              }
+            ]
+          },
+          {
+            "type": "text",
+            "name": "label",
+            "required": false,
+            "title": {
+              "en": "Label",
+              "no": "Etikett",
+              "de": "Etikett",
+              "nl": "Label"
+            },
+            "placeholder": {
+              "en": "optional, e.g. status",
+              "no": "valgfritt, f.eks. status",
+              "de": "optional, z. B. Status",
+              "nl": "optioneel, bijv. status"
+            }
+          }
+        ],
+        "id": "store_text_simple"
+      }
+    ]
+  },
+  "widgets": {
+    "gallery": {
+      "name": {
+        "en": "Image gallery",
+        "no": "Bildegalleri",
+        "de": "Bildergalerie",
+        "nl": "Afbeeldingengalerij"
+      },
+      "settings": [
+        {
+          "id": "folder",
+          "type": "autocomplete",
+          "title": {
+            "en": "Folder",
+            "no": "Mappe",
+            "de": "Ordner",
+            "nl": "Map"
+          },
+          "hint": {
+            "en": "The Media Store folder to show images from.",
+            "no": "Mediearkiv-mappen bildene vises fra.",
+            "de": "Der Media-Store-Ordner, aus dem Bilder angezeigt werden.",
+            "nl": "De Media Store-map waaruit afbeeldingen worden getoond."
+          }
+        },
+        {
+          "id": "count",
+          "type": "number",
+          "value": 6,
+          "title": {
+            "en": "Number of images",
+            "no": "Antall bilder",
+            "de": "Anzahl der Bilder",
+            "nl": "Aantal afbeeldingen"
+          },
+          "hint": {
+            "en": "Between 1 and 12. Newest first.",
+            "no": "Mellom 1 og 12. Nyeste først.",
+            "de": "Zwischen 1 und 12. Neueste zuerst.",
+            "nl": "Tussen 1 en 12. Nieuwste eerst."
+          }
+        },
+        {
+          "id": "label",
+          "type": "text",
+          "title": {
+            "en": "Only images with label",
+            "no": "Kun bilder med etikett",
+            "de": "Nur Bilder mit Label",
+            "nl": "Alleen afbeeldingen met label"
+          },
+          "hint": {
+            "en": "Optional, e.g. motion. Leave empty to show any image.",
+            "no": "Valgfritt, f.eks. motion. La stå tom for å vise alle bilder.",
+            "de": "Optional, z. B. motion. Leer lassen, um jedes Bild anzuzeigen.",
+            "nl": "Optioneel, bv. motion. Laat leeg om elke afbeelding te tonen."
+          }
+        }
+      ],
+      "api": {
+        "getImages": {
+          "method": "GET",
+          "path": "/images"
+        },
+        "getImage": {
+          "method": "GET",
+          "path": "/image"
+        }
+      },
+      "id": "gallery"
+    },
+    "latest-image": {
+      "name": {
+        "en": "Latest image",
+        "no": "Siste bilde",
+        "de": "Neuestes Bild",
+        "nl": "Nieuwste afbeelding"
+      },
+      "height": "75%",
+      "settings": [
+        {
+          "id": "folder",
+          "type": "autocomplete",
+          "title": {
+            "en": "Folder",
+            "no": "Mappe",
+            "de": "Ordner",
+            "nl": "Map"
+          },
+          "hint": {
+            "en": "The Media Store folder to show the newest image from.",
+            "no": "Mediearkiv-mappen det nyeste bildet vises fra.",
+            "de": "Der Media-Store-Ordner, aus dem das neueste Bild angezeigt wird.",
+            "nl": "De Media Store-map waaruit de nieuwste afbeelding wordt getoond."
+          }
+        },
+        {
+          "id": "label",
+          "type": "text",
+          "title": {
+            "en": "Only images with label",
+            "no": "Kun bilder med etikett",
+            "de": "Nur Bilder mit Label",
+            "nl": "Alleen afbeeldingen met label"
+          },
+          "hint": {
+            "en": "Optional, e.g. motion. Leave empty to show any image.",
+            "no": "Valgfritt, f.eks. motion. La stå tom for å vise alle bilder.",
+            "de": "Optional, z. B. motion. Leer lassen, um jedes Bild anzuzeigen.",
+            "nl": "Optioneel, bv. motion. Laat leeg om elke afbeelding te tonen."
+          }
+        },
+        {
+          "id": "showCaption",
+          "type": "checkbox",
+          "value": true,
+          "title": {
+            "en": "Show time and label",
+            "no": "Vis tidspunkt og etikett",
+            "de": "Zeit und Label anzeigen",
+            "nl": "Tijd en label tonen"
+          }
+        },
+        {
+          "id": "fitWhole",
+          "type": "checkbox",
+          "value": false,
+          "title": {
+            "en": "Show the whole image (no cropping)",
+            "no": "Vis hele bildet (ingen beskjæring)",
+            "de": "Ganzes Bild anzeigen (kein Zuschneiden)",
+            "nl": "Toon de hele afbeelding (niet bijsnijden)"
+          }
+        }
+      ],
+      "api": {
+        "getLatest": {
+          "method": "GET",
+          "path": "/latest"
+        }
+      },
+      "id": "latest-image"
+    }
+  }
+}

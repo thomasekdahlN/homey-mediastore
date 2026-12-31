@@ -1,0 +1,27 @@
+{
+  "title": {
+    "en": "Storage is running low",
+    "no": "Lagringen begynner å bli full",
+    "de": "Speicherplatz wird knapp",
+    "nl": "Opslag raakt bijna vol"
+  },
+  "hint": {
+    "en": "Fires when a retention run detects device storage at or above a folder's low-storage threshold.",
+    "no": "Utløses når en oppryddingskjøring oppdager at enhetslagringen er på eller over en mappes terskel for lav lagring.",
+    "de": "Wird ausgelöst, wenn ein Aufbewahrungslauf feststellt, dass der Gerätespeicher den Schwellenwert für niedrigen Speicherplatz eines Ordners erreicht oder überschreitet.",
+    "nl": "Wordt geactiveerd wanneer een opschoningsronde vaststelt dat de apparaatopslag op of boven de drempel voor lage opslag van een map ligt."
+  },
+  "tokens": [
+    {
+      "name": "usedPercent",
+      "type": "number",
+      "title": {
+        "en": "Storage used (%)",
+        "no": "Lagring brukt (%)",
+        "de": "Speicher belegt (%)",
+        "nl": "Opslag gebruikt (%)"
+      },
+      "example": 92
+    }
+  ]
+}

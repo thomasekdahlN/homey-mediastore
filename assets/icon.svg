@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 960">
+  <g transform="translate(0 24)">
+    <!-- Log/text card (back-right, peeking above the folder) -->
+    <g transform="rotate(8 650 265)">
+      <path fill="#FFFFFF" fill-rule="evenodd" d="
+        M 542 150
+        L 758 150
+        Q 780 150 780 172
+        L 780 358
+        Q 780 380 758 380
+        L 542 380
+        Q 520 380 520 358
+        L 520 172
+        Q 520 150 542 150
+        Z
+        M 548 196 L 758 196 L 758 222 L 548 222 Z
+        M 548 240 L 758 240 L 758 266 L 548 266 Z
+        M 548 284 L 718 284 L 718 310 L 548 310 Z
+      " />
+    </g>
+
+    <!-- Photo card (front-left, peeking above the folder) -->
+    <g transform="rotate(-7 380 249)">
+      <path fill="#FFFFFF" fill-rule="evenodd" d="
+        M 236 110
+        L 524 110
+        Q 550 110 550 136
+        L 550 362
+        Q 550 388 524 388
+        L 236 388
+        Q 210 388 210 362
+        L 210 136
+        Q 210 110 236 110
+        Z
+        M 300 195
+        m -32 0
+        a 32 32 0 1 0 64 0
+        a 32 32 0 1 0 -64 0
+        Z
+        M 250 368
+        L 335 275
+        L 385 322
+        L 438 282
+        L 495 368
+        Z
+      " />
+    </g>
+
+    <!-- Folder (front, holds the cards) -->
+    <path fill="#FFFFFF" d="
+      M 166 452
+      Q 140 452 140 478
+      L 140 782
+      Q 140 820 178 820
+      L 782 820
+      Q 820 820 820 782
+      L 820 484
+      Q 820 452 788 452
+      L 460 452
+      Q 442 452 432 437
+      L 412 407
+      Q 402 392 384 392
+      L 192 392
+      Q 166 392 166 418
+      Z" />
+  </g>
+</svg>

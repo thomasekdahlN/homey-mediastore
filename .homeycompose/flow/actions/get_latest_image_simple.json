@@ -1,0 +1,38 @@
+{
+  "title": {
+    "en": "Get latest image",
+    "no": "Hent nyeste bilde",
+    "de": "Neuestes Bild abrufen",
+    "nl": "Nieuwste afbeelding ophalen"
+  },
+  "titleFormatted": {
+    "en": "Get latest image from folder [[folder]]",
+    "no": "Hent nyeste bilde fra mappe [[folder]]",
+    "de": "Neuestes Bild aus Ordner [[folder]] abrufen",
+    "nl": "Haal nieuwste afbeelding op uit map [[folder]]"
+  },
+  "hint": {
+    "en": "Fetches the newest image and updates the shared tags «Last image», «Last image URL» and «Last image filename». Works in Simple Flow and Advanced Flow.",
+    "no": "Henter det nyeste bildet og oppdaterer de delte taggene «Siste bilde», «Siste bilde-URL» og «Siste bildefilnavn». Virker i vanlig flyt og avansert flyt.",
+    "de": "Ruft das neueste Bild ab und aktualisiert die gemeinsamen Tags «Neuestes Bild», «Neuestes Bild-URL» und «Neuester Bilddateiname». Funktioniert in Einfacher Flow und Erweitertem Flow.",
+    "nl": "Haalt de nieuwste afbeelding op en werkt de gedeelde tags «Laatste afbeelding», «Laatste afbeelding-URL» en «Laatste afbeeldingsbestandsnaam» bij. Werkt in Eenvoudige Flow en Geavanceerde Flow."
+  },
+  "args": [
+    {
+      "type": "autocomplete",
+      "name": "folder",
+      "title": {
+        "en": "Folder",
+        "no": "Mappe",
+        "de": "Ordner",
+        "nl": "Map"
+      },
+      "placeholder": {
+        "en": "Search folders…",
+        "no": "Søk i mapper…",
+        "de": "Ordner durchsuchen…",
+        "nl": "Mappen zoeken…"
+      }
+    }
+  ]
+}

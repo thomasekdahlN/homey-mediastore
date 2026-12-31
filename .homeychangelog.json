@@ -1,0 +1,25 @@
+{
+  "0.1.0": {
+    "en": "Initial release: store and retrieve images and text from Flows, nested folders, direct uploads, and automatic cleanup by age, count, size or low storage.",
+    "no": "Første versjon: lagre og hente bilder og tekst fra flyter, nestede mapper, direkte opplasting, og automatisk opprydding etter alder, antall, størrelse eller lav lagring."
+  },
+  "0.2.0": {
+    "en": "First version"
+  },
+  "0.3.0": {
+    "en": "Support for Norwegian, German, Netherland and English language"
+  },
+  "0.4.0": {
+    "en": "New dashboard widgets: Latest image and Image gallery, updating live when new images are stored.",
+    "no": "Nye dashbord-widgets: Siste bilde og Bildegalleri, som oppdateres live når nye bilder lagres."
+  },
+  "1.0.0": {
+    "en": "Two new dashboard widgets, Latest image and Image gallery, show your newest snapshots right on your Homey dashboard and update live when new images are stored. You can pick a folder, optionally filter by label such as “motion”, and tap a gallery thumbnail for a full-size view. The app settings now also explain the app’s purpose: simple, always-working use of Homey’s small internal storage with automatic cleanup."
+  },
+  "1.0.1": {
+    "en": "Updated widget preview images."
+  },
+  "1.1.0": {
+    "en": "Updated the widget preview images so they no longer contain text, as required by the App Store guidelines."
+  }
+}

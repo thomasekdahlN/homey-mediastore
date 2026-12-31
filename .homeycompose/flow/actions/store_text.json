@@ -1,0 +1,160 @@
+{
+  "title": {
+    "en": "Save text",
+    "no": "Lagre tekst",
+    "de": "Text speichern",
+    "nl": "Tekst opslaan"
+  },
+  "titleFormatted": {
+    "en": "Save text [[text]] to folder [[folder]] as [[format]] labelled [[label]]",
+    "no": "Lagre tekst [[text]] i mappe [[folder]] som [[format]] merket [[label]]",
+    "de": "Text [[text]] in Ordner [[folder]] als [[format]] speichern, beschriftet [[label]]",
+    "nl": "Sla tekst [[text]] op in map [[folder]] als [[format]] met label [[label]]"
+  },
+  "hint": {
+    "en": "Stores the given text as a file (txt, log, json or csv) into the Media Store. Label is optional.",
+    "no": "Lagrer den angitte teksten som en fil (txt, log, json eller csv) i Mediearkivet. Etikett er valgfri.",
+    "de": "Speichert den angegebenen Text als Datei (txt, log, json oder csv) im Media Store. Etikett ist optional.",
+    "nl": "Slaat de opgegeven tekst op als bestand (txt, log, json of csv) in de Media Store. Label is optioneel."
+  },
+  "args": [
+    {
+      "type": "text",
+      "name": "text",
+      "title": {
+        "en": "Text",
+        "no": "Tekst",
+        "de": "Text",
+        "nl": "Tekst"
+      },
+      "placeholder": {
+        "en": "Text to store",
+        "no": "Tekst som skal lagres",
+        "de": "Zu speichernder Text",
+        "nl": "Op te slaan tekst"
+      }
+    },
+    {
+      "type": "autocomplete",
+      "name": "folder",
+      "title": {
+        "en": "Folder",
+        "no": "Mappe",
+        "de": "Ordner",
+        "nl": "Map"
+      },
+      "placeholder": {
+        "en": "Search folders…",
+        "no": "Søk i mapper…",
+        "de": "Ordner durchsuchen…",
+        "nl": "Mappen zoeken…"
+      }
+    },
+    {
+      "type": "dropdown",
+      "name": "format",
+      "title": {
+        "en": "Format",
+        "no": "Format",
+        "de": "Format",
+        "nl": "Formaat"
+      },
+      "values": [
+        {
+          "id": "txt",
+          "label": {
+            "en": "Text (.txt)",
+            "no": "Tekst (.txt)",
+            "de": "Text (.txt)",
+            "nl": "Tekst (.txt)"
+          }
+        },
+        {
+          "id": "log",
+          "label": {
+            "en": "Log (.log)",
+            "no": "Logg (.log)",
+            "de": "Protokoll (.log)",
+            "nl": "Logboek (.log)"
+          }
+        },
+        {
+          "id": "json",
+          "label": {
+            "en": "JSON (.json)",
+            "no": "JSON (.json)",
+            "de": "JSON (.json)",
+            "nl": "JSON (.json)"
+          }
+        },
+        {
+          "id": "csv",
+          "label": {
+            "en": "CSV (.csv)",
+            "no": "CSV (.csv)",
+            "de": "CSV (.csv)",
+            "nl": "CSV (.csv)"
+          }
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "name": "label",
+      "required": false,
+      "title": {
+        "en": "Label",
+        "no": "Etikett",
+        "de": "Etikett",
+        "nl": "Label"
+      },
+      "placeholder": {
+        "en": "optional, e.g. status",
+        "no": "valgfritt, f.eks. status",
+        "de": "optional, z. B. Status",
+        "nl": "optioneel, bijv. status"
+      }
+    }
+  ],
+  "tokens": [
+    {
+      "name": "path",
+      "type": "string",
+      "title": {
+        "en": "Saved path",
+        "no": "Lagret sti",
+        "de": "Gespeicherter Pfad",
+        "nl": "Opgeslagen pad"
+      },
+      "example": {
+        "en": "/userdata/logs/2026-06-28_12-30-00_status_ab12cd34.log"
+      }
+    },
+    {
+      "name": "filename",
+      "type": "string",
+      "title": {
+        "en": "Filename",
+        "no": "Filnavn",
+        "de": "Dateiname",
+        "nl": "Bestandsnaam"
+      },
+      "example": {
+        "en": "2026-06-28_12-30-00_status_ab12cd34.log"
+      }
+    },
+    {
+      "name": "url",
+      "type": "string",
+      "title": {
+        "en": "Public URL",
+        "no": "Offentlig URL",
+        "de": "Öffentliche URL",
+        "nl": "Openbare URL"
+      },
+      "example": {
+        "en": "https://xxxx.connect.athom.com/app/com.ekdahl.mediastore/userdata/logs/2026-06-28_12-30-00_status_ab12cd34.log"
+      }
+    }
+  ]
+}

@@ -1,0 +1,69 @@
+{
+  "name": {
+    "en": "Image gallery",
+    "no": "Bildegalleri",
+    "de": "Bildergalerie",
+    "nl": "Afbeeldingengalerij"
+  },
+  "settings": [
+    {
+      "id": "folder",
+      "type": "autocomplete",
+      "title": {
+        "en": "Folder",
+        "no": "Mappe",
+        "de": "Ordner",
+        "nl": "Map"
+      },
+      "hint": {
+        "en": "The Media Store folder to show images from.",
+        "no": "Mediearkiv-mappen bildene vises fra.",
+        "de": "Der Media-Store-Ordner, aus dem Bilder angezeigt werden.",
+        "nl": "De Media Store-map waaruit afbeeldingen worden getoond."
+      }
+    },
+    {
+      "id": "count",
+      "type": "number",
+      "value": 6,
+      "title": {
+        "en": "Number of images",
+        "no": "Antall bilder",
+        "de": "Anzahl der Bilder",
+        "nl": "Aantal afbeeldingen"
+      },
+      "hint": {
+        "en": "Between 1 and 12. Newest first.",
+        "no": "Mellom 1 og 12. Nyeste først.",
+        "de": "Zwischen 1 und 12. Neueste zuerst.",
+        "nl": "Tussen 1 en 12. Nieuwste eerst."
+      }
+    },
+    {
+      "id": "label",
+      "type": "text",
+      "title": {
+        "en": "Only images with label",
+        "no": "Kun bilder med etikett",
+        "de": "Nur Bilder mit Label",
+        "nl": "Alleen afbeeldingen met label"
+      },
+      "hint": {
+        "en": "Optional, e.g. motion. Leave empty to show any image.",
+        "no": "Valgfritt, f.eks. motion. La stå tom for å vise alle bilder.",
+        "de": "Optional, z. B. motion. Leer lassen, um jedes Bild anzuzeigen.",
+        "nl": "Optioneel, bv. motion. Laat leeg om elke afbeelding te tonen."
+      }
+    }
+  ],
+  "api": {
+    "getImages": {
+      "method": "GET",
+      "path": "/images"
+    },
+    "getImage": {
+      "method": "GET",
+      "path": "/image"
+    }
+  }
+}

@@ -1,0 +1,119 @@
+{
+  "title": {
+    "en": "Save text",
+    "no": "Lagre tekst",
+    "de": "Text speichern",
+    "nl": "Tekst opslaan"
+  },
+  "titleFormatted": {
+    "en": "Save text [[text]] to folder [[folder]] as [[format]] labelled [[label]]",
+    "no": "Lagre tekst [[text]] i mappe [[folder]] som [[format]] merket [[label]]",
+    "de": "Text [[text]] in Ordner [[folder]] als [[format]] speichern, beschriftet [[label]]",
+    "nl": "Sla tekst [[text]] op in map [[folder]] als [[format]] met label [[label]]"
+  },
+  "hint": {
+    "en": "Stores the given text as a file in the Media Store. Works in both Simple Flow and Advanced Flow.",
+    "no": "Lagrer den angitte teksten som en fil i Mediearkivet. Virker i både vanlig flyt og avansert flyt.",
+    "de": "Speichert den angegebenen Text als Datei im Media Store. Funktioniert sowohl in Einfacher Flow als auch in Erweitertem Flow.",
+    "nl": "Slaat de opgegeven tekst op als bestand in de Media Store. Werkt in zowel Eenvoudige Flow als Geavanceerde Flow."
+  },
+  "args": [
+    {
+      "type": "text",
+      "name": "text",
+      "title": {
+        "en": "Text",
+        "no": "Tekst",
+        "de": "Text",
+        "nl": "Tekst"
+      },
+      "placeholder": {
+        "en": "Text to store",
+        "no": "Tekst som skal lagres",
+        "de": "Zu speichernder Text",
+        "nl": "Op te slaan tekst"
+      }
+    },
+    {
+      "type": "autocomplete",
+      "name": "folder",
+      "title": {
+        "en": "Folder",
+        "no": "Mappe",
+        "de": "Ordner",
+        "nl": "Map"
+      },
+      "placeholder": {
+        "en": "Search folders…",
+        "no": "Søk i mapper…",
+        "de": "Ordner durchsuchen…",
+        "nl": "Mappen zoeken…"
+      }
+    },
+    {
+      "type": "dropdown",
+      "name": "format",
+      "title": {
+        "en": "Format",
+        "no": "Format",
+        "de": "Format",
+        "nl": "Formaat"
+      },
+      "values": [
+        {
+          "id": "txt",
+          "label": {
+            "en": "Text (.txt)",
+            "no": "Tekst (.txt)",
+            "de": "Text (.txt)",
+            "nl": "Tekst (.txt)"
+          }
+        },
+        {
+          "id": "log",
+          "label": {
+            "en": "Log (.log)",
+            "no": "Logg (.log)",
+            "de": "Protokoll (.log)",
+            "nl": "Logboek (.log)"
+          }
+        },
+        {
+          "id": "json",
+          "label": {
+            "en": "JSON (.json)",
+            "no": "JSON (.json)",
+            "de": "JSON (.json)",
+            "nl": "JSON (.json)"
+          }
+        },
+        {
+          "id": "csv",
+          "label": {
+            "en": "CSV (.csv)",
+            "no": "CSV (.csv)",
+            "de": "CSV (.csv)",
+            "nl": "CSV (.csv)"
+          }
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "name": "label",
+      "required": false,
+      "title": {
+        "en": "Label",
+        "no": "Etikett",
+        "de": "Etikett",
+        "nl": "Label"
+      },
+      "placeholder": {
+        "en": "optional, e.g. status",
+        "no": "valgfritt, f.eks. status",
+        "de": "optional, z. B. Status",
+        "nl": "optioneel, bijv. status"
+      }
+    }
+  ]
+}

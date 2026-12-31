@@ -1,0 +1,38 @@
+{
+  "title": {
+    "en": "Get latest text",
+    "no": "Hent nyeste tekst",
+    "de": "Neuesten Text abrufen",
+    "nl": "Nieuwste tekst ophalen"
+  },
+  "titleFormatted": {
+    "en": "Get latest text from folder [[folder]]",
+    "no": "Hent nyeste tekst fra mappe [[folder]]",
+    "de": "Neuesten Text aus Ordner [[folder]] abrufen",
+    "nl": "Haal nieuwste tekst op uit map [[folder]]"
+  },
+  "hint": {
+    "en": "Fetches the newest text file and updates the shared tags «Last text» and «Last text URL». Works in Simple Flow and Advanced Flow.",
+    "no": "Henter den nyeste tekstfilen og oppdaterer de delte taggene «Siste tekst» og «Siste tekst-URL». Virker i vanlig flyt og avansert flyt.",
+    "de": "Ruft die neueste Textdatei ab und aktualisiert die gemeinsamen Tags «Neuester Text» und «Neuester Text-URL». Funktioniert in Einfacher Flow und Erweitertem Flow.",
+    "nl": "Haalt het nieuwste tekstbestand op en werkt de gedeelde tags «Laatste tekst» en «Laatste tekst-URL» bij. Werkt in Eenvoudige Flow en Geavanceerde Flow."
+  },
+  "args": [
+    {
+      "type": "autocomplete",
+      "name": "folder",
+      "title": {
+        "en": "Folder",
+        "no": "Mappe",
+        "de": "Ordner",
+        "nl": "Map"
+      },
+      "placeholder": {
+        "en": "Search folders…",
+        "no": "Søk i mapper…",
+        "de": "Ordner durchsuchen…",
+        "nl": "Mappen zoeken…"
+      }
+    }
+  ]
+}
